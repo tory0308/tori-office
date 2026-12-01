@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "토리 비서실",
+  "short_name": "토리 비서실",
+  "description": "쥬 님의 일정·식단·설문·콘텐츠 비서실",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF7F1",
+  "theme_color": "#62BB98",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
