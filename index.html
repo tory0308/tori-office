@@ -641,6 +641,141 @@
   }
 
 
+  /* ── 🎁 기프티콘 보관함 ───────────────────────────── */
+  .gift-lock{margin:0 0 12px;font-size:11.5px;line-height:1.6;color:#25705A;
+    background:#F1FAF5;border:1px solid #D8EFE4;border-radius:12px;padding:9px 11px;
+    word-break:keep-all;letter-spacing:-.01em}
+  .gift-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .gift-add{font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.02em;color:#fff;
+    background:linear-gradient(160deg,#4FB08C,#3C9678);border:0;border-radius:999px;padding:10px 16px;
+    cursor:pointer;white-space:nowrap;
+    box-shadow:0 10px 20px -14px rgba(47,122,102,.9);transition:transform .16s,filter .16s}
+  .gift-add:hover{filter:brightness(1.05)}
+  .gift-add:active{transform:scale(.98)}
+  .gift-add:focus-visible{outline:2px solid #111827;outline-offset:2px}
+  .gift-count{font-size:11.5px;font-weight:750;color:#6B7280;background:#F3F4F7;
+    border-radius:999px;padding:5px 11px;white-space:nowrap}
+  .gift-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .gift-item{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:12px;align-items:center;
+    background:#fff;border:1px solid #ECEEF2;border-radius:16px;padding:10px;
+    box-shadow:0 1px 2px rgba(17,24,39,.035);transition:border-color .16s,box-shadow .16s}
+  .gift-item:hover{border-color:#DFE3EA;box-shadow:0 8px 22px -20px rgba(17,24,39,.5)}
+  .gift-item.is-fresh{animation:giftPop .9s ease}
+  @keyframes giftPop{0%{border-color:#8ED6BB;box-shadow:0 0 0 3px #E6F7EF}100%{border-color:#ECEEF2;box-shadow:0 0 0 0 rgba(0,0,0,0)}}
+  .gift-thumb{padding:0;border:1px solid #EFF1F5;border-radius:12px;background:#F7F8FA;overflow:hidden;
+    width:78px;height:78px;cursor:zoom-in;display:grid;place-items:center;flex:0 0 auto;
+    font-size:24px;line-height:1}
+  .gift-thumb img{width:100%;height:100%;object-fit:contain;background:#fff;display:block}
+  .gift-thumb:focus-visible{outline:2px solid #111827;outline-offset:2px}
+  .gift-info{min-width:0}
+  .gift-name{display:block;width:100%;margin:0;padding:0;background:none;border:0;text-align:left;
+    font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:#111827;
+    overflow-wrap:anywhere;word-break:keep-all;line-height:1.35;cursor:pointer}
+  .gift-name:focus-visible{outline:2px solid #111827;outline-offset:2px;border-radius:6px}
+  .gift-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:5px}
+  .gift-exp{font-size:11px;font-weight:600;color:#6B7280;white-space:nowrap}
+  .gift-dday{font-size:10.5px;font-weight:800;letter-spacing:-.01em;padding:2px 8px;
+    border-radius:999px;background:#F1F3F6;color:#5B6675;white-space:nowrap}
+  .gift-dday.is-soon{background:#FFF3E4;color:#A25B12}
+  .gift-dday.is-hot{background:#FDECEA;color:#B4322A}
+  .gift-memo{margin:6px 0 0;font-size:11.5px;line-height:1.5;color:#6B7280;word-break:keep-all;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .gift-acts{display:flex;flex-direction:column;gap:6px;align-items:stretch;flex:0 0 auto}
+  .gift-use,.gift-del{font-family:inherit;font-size:11px;font-weight:750;letter-spacing:-.01em;
+    border-radius:999px;padding:6px 10px;cursor:pointer;white-space:nowrap;
+    transition:background .16s,border-color .16s,color .16s,transform .12s}
+  .gift-use{background:#fff;border:1px solid #CFE9DE;color:#1E6A55}
+  .gift-use:hover{background:#EEF8F3;border-color:#9ED8C4}
+  .gift-use[aria-pressed="true"]{background:#E9F6F0;border-color:#9ED8C4;color:#1E6A55}
+  .gift-del{background:#fff;border:1px solid #ECEEF2;color:#8A94A3}
+  .gift-del:hover{border-color:#F0C9C4;color:#B4322A;background:#FDF6F5}
+  .gift-use:active,.gift-del:active{transform:scale(.97)}
+  .gift-use:focus-visible,.gift-del:focus-visible{outline:2px solid #111827;outline-offset:2px}
+  .gift-item.is-done{opacity:.55}
+  .gift-item.is-done .gift-name{text-decoration:line-through;text-decoration-thickness:1.4px;
+    text-decoration-color:rgba(17,24,39,.35)}
+  .gift-empty{margin:14px 2px;font-size:12px;line-height:1.6;color:#8A94A3;word-break:keep-all}
+  .gift-done{margin-top:14px;border-top:1px solid #EFF1F5;padding-top:12px}
+  .gift-done[hidden]{display:none}
+  .gift-done summary{display:flex;align-items:center;justify-content:space-between;gap:8px;
+    cursor:pointer;list-style:none;font-size:12px;font-weight:750;color:#6B7280;padding:2px}
+  .gift-done summary::-webkit-details-marker{display:none}
+  .gift-done summary b{color:#111827;font-weight:800}
+  .gift-done-chev{transition:transform .2s}
+  .gift-done[open] .gift-done-chev{transform:rotate(180deg)}
+  .gift-done .gift-list{margin-top:10px}
+  .gift-note{margin:14px 2px 0;font-size:11px;line-height:1.6;color:#8A94A3;word-break:keep-all}
+
+  /* 추가·확대 모달 */
+  .gift-overlay{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;
+    padding:16px;background:rgba(17,24,39,.46);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+  .gift-overlay[hidden]{display:none}
+  .gift-modal{width:100%;max-width:420px;max-height:calc(100dvh - 32px);overflow:auto;background:#fff;
+    border-radius:20px;padding:18px 16px 16px;box-shadow:0 24px 60px -30px rgba(17,24,39,.8)}
+  .gift-modal h3{margin:0 0 12px;font-size:16px;font-weight:800;letter-spacing:-.025em;color:#111827}
+  .gift-field{display:block;margin-bottom:10px}
+  .gift-field span{display:block;font-size:11.5px;font-weight:750;color:#6B7280;margin-bottom:5px}
+  .gift-field span em{font-style:normal;font-weight:650;color:#9AA3B0}
+  .gift-field input[type="text"],.gift-field input[type="date"]{width:100%;box-sizing:border-box;
+    font-family:inherit;font-size:13px;color:#111827;background:#FBFBFC;border:1px solid #E5E8EE;
+    border-radius:11px;padding:10px 12px;-webkit-appearance:none;appearance:none}
+  .gift-field input:focus{outline:2px solid #4FA98C;outline-offset:0;border-color:#9ED8C4}
+  .gift-drop{position:relative;display:block;border:1.5px dashed #CFE0D9;border-radius:14px;
+    background:#F7FCFA;padding:16px 12px;text-align:center;cursor:pointer;margin-bottom:10px;
+    transition:border-color .16s,background .16s}
+  .gift-drop:hover{border-color:#9ED8C4;background:#F2FAF6}
+  .gift-drop.has-img{padding:0;overflow:hidden;border-style:solid;border-color:#EFF1F5;background:#F7F8FA}
+  .gift-drop b{display:block;font-size:12.5px;font-weight:800;color:#1E6A55}
+  .gift-drop small{display:block;margin-top:3px;font-size:11px;color:#8A94A3;line-height:1.5}
+  .gift-drop img{display:block;width:100%;max-height:200px;object-fit:contain;background:#fff}
+  #giftFile{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:0;top:0}
+  .gift-err{margin:2px 0 0;font-size:11.5px;color:#B4322A;line-height:1.5;word-break:keep-all}
+  .gift-err[hidden]{display:none}
+  .gift-form-actions{display:flex;gap:8px;margin-top:14px}
+  .gift-form-actions button{flex:1 1 0;font-family:inherit;font-size:13px;font-weight:800;
+    border-radius:12px;padding:12px 10px;cursor:pointer}
+  .gift-cancel{background:#fff;border:1px solid #E5E8EE;color:#5B6675}
+  .gift-save{background:linear-gradient(160deg,#4FB08C,#3C9678);border:0;color:#fff;
+    box-shadow:0 10px 20px -14px rgba(47,122,102,.9)}
+  .gift-save[disabled]{opacity:.5;cursor:default;box-shadow:none}
+  .gift-view{max-width:560px;padding:14px}
+  .gift-view-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .gift-view-head b{font-size:15px;font-weight:800;letter-spacing:-.02em;color:#111827;
+    word-break:keep-all;line-height:1.4}
+  .gift-view-x{flex:0 0 auto;width:32px;height:32px;border-radius:50%;border:1px solid #ECEEF2;
+    background:#FDFBF7;color:#6C7F78;font-family:inherit;font-size:12px;line-height:1;cursor:pointer;
+    display:grid;place-items:center}
+  .gift-view-x:focus-visible{outline:2px solid #111827;outline-offset:2px}
+  .gift-view-img{display:block;width:100%;border:1px solid #EFF1F5;border-radius:14px;background:#fff;
+    overflow:auto;max-height:58vh;padding:0;cursor:zoom-in;text-align:center}
+  .gift-view-img img{display:block;width:100%;height:auto;margin:0 auto}
+  .gift-view-img.is-zoom img{width:200%;max-width:none}
+  .gift-view-meta{margin:9px 2px 0;font-size:11.5px;line-height:1.6;color:#6B7280;
+    word-break:keep-all;white-space:pre-line}
+  .gift-view-hint{margin:6px 2px 0;font-size:10.5px;color:#9AA3B0}
+  .gift-view-actions{display:flex;gap:8px;margin-top:12px}
+  .gift-view-actions button{flex:1 1 0;font-family:inherit;font-size:13px;font-weight:800;
+    border-radius:12px;padding:12px 10px;cursor:pointer}
+  .gift-view-done{background:linear-gradient(160deg,#4FB08C,#3C9678);border:0;color:#fff}
+  .gift-view-close{background:#fff;border:1px solid #E5E8EE;color:#5B6675}
+
+  @media (max-width:600px){
+    /* 탭 6개 — 390px 에서도 넘침 없이 3×2 알약 배치 */
+    .tabs{width:100%;max-width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:4px;padding:5px;border-radius:22px;overflow:visible}
+    .tab{padding:9px 4px;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  }
+  @media (max-width:560px){
+    .gift-item{grid-template-columns:62px minmax(0,1fr);gap:10px;padding:9px}
+    .gift-thumb{width:62px;height:62px;font-size:20px}
+    .gift-name{font-size:13px}
+    .gift-acts{grid-column:1 / -1;flex-direction:row;justify-content:flex-end;gap:6px}
+    .gift-use,.gift-del{padding:7px 13px;font-size:11px}
+    .gift-modal{padding:16px 13px 13px}
+    .gift-view-img{max-height:52vh}
+  }
+
+
   /* 📰 뉴스룸 */
   .wx{background:linear-gradient(100deg,#EEF8F3,#FFFFFF 78%);border:1px solid #CFE9DE;
     border-radius:16px;padding:14px 15px}
@@ -733,12 +868,12 @@
         </g>
       </g>
     </a><polygon points="-57.6,108.2 104.5,201.8 156.7,171.6 -5.4,78.0" fill="#E9C79F" stroke="none" stroke-width="0.0" stroke-linejoin="round" /><polygon points="-57.6,108.2 104.5,201.8 104.5,298.5 -57.6,204.9" fill="#D5A97C" stroke="none" stroke-width="0.0" stroke-linejoin="round" /><polygon points="156.7,171.6 104.5,201.8 104.5,298.5 156.7,268.3" fill="#C08F62" stroke="none" stroke-width="0.0" stroke-linejoin="round" /><polygon points="-65.7,100.4 105.4,199.2 165.7,164.3 -5.4,65.5" fill="#F2D6B0" stroke="none" stroke-width="0.0" stroke-linejoin="round" /><polygon points="-65.7,100.4 105.4,199.2 105.4,206.4 -65.7,107.6" fill="#DFB68C" stroke="none" stroke-width="0.0" stroke-linejoin="round" /><polygon points="165.7,164.3 105.4,199.2 105.4,206.4 165.7,171.6" fill="#C99B6E" stroke="none" stroke-width="0.0" stroke-linejoin="round" /><polygon points="-50.9,124.5 97.7,210.3 97.7,280.0 -50.9,194.2" fill="#DFB489" stroke="none" stroke-width="0.0" stroke-linejoin="round" /><polyline points="-50.9,156.8 97.7,242.6" fill="none" stroke="#C89A6C" stroke-width="1.4" stroke-linecap="round" /><circle cx="-12.6" cy="163.3" r="3.6" fill="#9A6E45"/><circle cx="59.4" cy="204.9" r="3.6" fill="#9A6E45"/><g><ellipse cx="14.4" cy="127.9" rx="9" ry="3" fill="#00000010"/><rect x="6.4" y="108.9" width="16" height="19" rx="4" fill="#FFFDF8" stroke="#E3D6C2"/><path d="M22.4 112.9 a5 5 0 0 1 0 10" fill="none" stroke="#E3D6C2" stroke-width="2.6"/><rect x="8.4" y="110.9" width="12" height="5" rx="2.5" fill="#B98B5E"/></g><polygon points="27.0,142.0 63.0,162.8 81.1,152.4 45.0,131.6" fill="#FFFDF8" stroke="#E4D7C4" stroke-width="1" stroke-linejoin="round" /><polyline points="38.3,140.7 63.9,155.5" fill="none" stroke="#D9CCB8" stroke-width="1.2" stroke-linecap="round" /><polyline points="43.7,137.5 63.9,149.2" fill="none" stroke="#D9CCB8" stroke-width="1.2" stroke-linecap="round" /><polygon points="96.8,168.7 117.1,180.4 132.8,171.3 112.6,159.6" fill="#A9CFD8" stroke="#8FB4BE" stroke-width="0.8" stroke-linejoin="round" /><polygon points="100.0,165.4 118.4,176.0 131.0,168.7 112.6,158.1" fill="#F0C9A8" stroke="#D3A98C" stroke-width="0.8" stroke-linejoin="round" /><g class="hotspot" data-target="content" tabindex="0" role="button" aria-label="콘텐츠 모니터 열기"><rect x="-48.1" y="22.8" width="75.5" height="113.5" fill="transparent" pointer-events="all"/><polygon class="halo" points="-35.1,35.8 14.4,64.4 14.4,123.3 -35.1,94.7" fill="none" stroke="#3E9C7C" stroke-width="2.2" stroke-dasharray="7 7" opacity="0"/><g transform="translate(-10.4,112.6)"><ellipse cx="0" cy="0" rx="29" ry="7" fill="#00000014"/><rect x="-4.5" y="-24" width="9" height="24" fill="#D9CFC0"/><ellipse cx="0" cy="0" rx="18" ry="5.4" fill="#CFC3B1"/><rect x="-46" y="-104" width="92" height="80" rx="9" fill="#F6F2EA" stroke="#E0D4C1" stroke-width="1.5"/><rect x="-38" y="-96" width="76" height="64" rx="5" fill="#2F4F47"/><rect x="-33" y="-91" width="30" height="4.6" rx="2.3" fill="#8FD3B6"/><rect x="-33" y="-81" width="56" height="3.2" rx="1.6" fill="#5E8F7C"/><rect x="-33" y="-74" width="42" height="3.2" rx="1.6" fill="#5E8F7C"/><rect x="-33" y="-62" width="9" height="22" rx="2.2" fill="#7FC9AB"/><rect x="-21" y="-70" width="9" height="30" rx="2.2" fill="#A7DCC5"/><rect x="-9" y="-55" width="9" height="15" rx="2.2" fill="#7FC9AB"/><rect x="3" y="-74" width="9" height="34" rx="2.2" fill="#BFE7D5"/><rect x="15" y="-64" width="9" height="24" rx="2.2" fill="#7FC9AB"/><circle cx="33" cy="-88" r="3.2" fill="#E3BE72"/></g></g><g class="badge" pointer-events="none"><circle cx="-41.9" cy="22.6" r="12" fill="#2E7461" stroke="#FFFFFF" stroke-width="2.5"/><text x="-41.9" y="27.0" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">4</text></g><polyline points="-450.3,260.0 0.0,-364.0 450.3,260.0 0.0,520.0 -450.3,260.0" fill="none" stroke="#DCC7A6" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/></g></svg>
-      <div class="tbubble" id="toriBubble"><b>🌱 토리</b><span id="toriLine">내일 티스토리·NICE · 설문 61건 챙기고 있어요!</span></div>
+      <div class="tbubble" id="toriBubble"><b>🌱 토리</b><span id="toriLine">내일 티스토리·NICE · 설문 69건 챙기고 있어요!</span></div>
     </div>
     <div class="room-stats stats4">
       <div class="stat"><b id="statSched">0</b><span>남은 일정</span></div>
       <div class="stat"><b id="statMemo">0</b><span>내 메모</span></div>
-      <div class="stat"><b>61</b><span>설문 응모</span></div>
+      <div class="stat"><b>69</b><span>설문 응모</span></div>
       <div class="stat"><b>4</b><span>블로그 공개</span></div>
     </div>
   </section>
@@ -749,6 +884,7 @@
     <button class="tab" role="tab" id="tab-diet" aria-controls="panel-diet" aria-selected="false" data-target="diet">식단</button>
     <button class="tab" role="tab" id="tab-news" aria-controls="panel-news" aria-selected="false" data-target="news">뉴스룸</button>
     <button class="tab" role="tab" id="tab-more" aria-controls="panel-more" aria-selected="false" data-target="more">설문·콘텐츠</button>
+    <button class="tab" role="tab" id="tab-gift" aria-controls="panel-gift" aria-selected="false" data-target="gift">🎁 기프티콘</button>
   </nav>
 
   <main>
@@ -778,7 +914,7 @@
           <button class="tl-caret" type="button" aria-expanded="false"
                   aria-controls="tlDetail0" aria-label="예판마감 상세 펼치기">⌄</button>
         </li>
-        <li class="tl-item" data-date="2026-12-02T10:00" data-done-key="2026-12-02|티스토리 애드센스 작업 시작" data-short="티스토리">
+        <li class="tl-item" data-date="2026-12-03T10:00" data-done-key="2026-12-03|티스토리 애드센스 작업 시작" data-short="티스토리">
           <button class="tl-check" type="button" aria-pressed="false"
                   aria-label="티스토리 애드센스 작업 시작 완료 체크"><span aria-hidden="true">✓</span></button>
           <div class="tl-main">
@@ -787,7 +923,7 @@
                 <b class="tl-title">티스토리 애드센스 작업 시작</b>
                 <span class="done-tag">완료</span></span>
               <span class="tl-line2"><span class="dday" data-dday></span>
-                <span class="tl-when">12/2 수 10:00</span>
+                <span class="tl-when">12/3 목 10:00</span>
                 <span class="tl-tag">알림</span></span>
             </button>
             <div class="tl-detail" id="tlDetail1">
@@ -799,7 +935,7 @@
           <button class="tl-caret" type="button" aria-expanded="false"
                   aria-controls="tlDetail1" aria-label="티스토리 애드센스 작업 시작 상세 펼치기">⌄</button>
         </li>
-        <li class="tl-item" data-date="2026-12-02T10:30" data-done-key="2026-12-02|한국전력 NICE 지키미케어십 이용권 등록" data-short="NICE">
+        <li class="tl-item" data-date="2026-12-03T10:30" data-done-key="2026-12-03|한국전력 NICE 지키미케어십 이용권 등록" data-short="NICE">
           <button class="tl-check" type="button" aria-pressed="false"
                   aria-label="한국전력 NICE 지키미케어십 이용권 등록 완료 체크"><span aria-hidden="true">✓</span></button>
           <div class="tl-main">
@@ -808,7 +944,7 @@
                 <b class="tl-title">한국전력 NICE 지키미케어십 이용권 등록</b>
                 <span class="done-tag">완료</span></span>
               <span class="tl-line2"><span class="dday" data-dday></span>
-                <span class="tl-when">12/2 수 10:30</span>
+                <span class="tl-when">12/3 목 10:30</span>
                 <span class="tl-tag">알림</span></span>
             </button>
             <div class="tl-detail" id="tlDetail2">
@@ -820,11 +956,32 @@
           <button class="tl-caret" type="button" aria-expanded="false"
                   aria-controls="tlDetail2" aria-label="한국전력 NICE 지키미케어십 이용권 등록 상세 펼치기">⌄</button>
         </li>
+        <li class="tl-item" data-date="2026-12-03T11:00" data-done-key="2026-12-03|에이블리 옷 쇼핑하기" data-short="에이블리">
+          <button class="tl-check" type="button" aria-pressed="false"
+                  aria-label="에이블리 옷 쇼핑하기 완료 체크"><span aria-hidden="true">✓</span></button>
+          <div class="tl-main">
+            <button class="tl-row" type="button" aria-expanded="false" aria-controls="tlDetail3">
+              <span class="tl-line1"><span class="tl-emoji" aria-hidden="true">🛍️</span>
+                <b class="tl-title">에이블리 옷 쇼핑하기</b>
+                <span class="done-tag">완료</span></span>
+              <span class="tl-line2"><span class="dday" data-dday></span>
+                <span class="tl-when">12/3 목 11:00</span>
+                <span class="tl-tag">알림</span></span>
+            </button>
+            <div class="tl-detail" id="tlDetail3">
+              
+              <button class="defer-btn" type="button" data-title="에이블리 옷 쇼핑하기"
+                aria-label="에이블리 옷 쇼핑하기 알림 미루기">⏰ 미루기</button>
+            </div>
+          </div>
+          <button class="tl-caret" type="button" aria-expanded="false"
+                  aria-controls="tlDetail3" aria-label="에이블리 옷 쇼핑하기 상세 펼치기">⌄</button>
+        </li>
         <li class="tl-item" data-date="2026-12-03T20:00" data-done-key="2026-12-03|무신사 ‘크림소다랩 오프숄더 롱슬리브’ 후기 알림" data-short="무신사 후기">
           <button class="tl-check" type="button" aria-pressed="false"
                   aria-label="무신사 ‘크림소다랩 오프숄더 롱슬리브’ 후기 알림 완료 체크"><span aria-hidden="true">✓</span></button>
           <div class="tl-main">
-            <button class="tl-row" type="button" aria-expanded="false" aria-controls="tlDetail3">
+            <button class="tl-row" type="button" aria-expanded="false" aria-controls="tlDetail4">
               <span class="tl-line1"><span class="tl-emoji" aria-hidden="true">🛍️</span>
                 <b class="tl-title">무신사 ‘크림소다랩 오프숄더 롱슬리브’ 후기 알림</b>
                 <span class="done-tag">완료</span></span>
@@ -832,20 +989,20 @@
                 <span class="tl-when">12/3 목 20:00</span>
                 <span class="tl-tag">후기</span></span>
             </button>
-            <div class="tl-detail" id="tlDetail3">
+            <div class="tl-detail" id="tlDetail4">
               <p class="tl-note">후기 마감 12/13</p>
               <button class="defer-btn" type="button" data-title="무신사 ‘크림소다랩 오프숄더 롱슬리브’ 후기 알림"
                 aria-label="무신사 ‘크림소다랩 오프숄더 롱슬리브’ 후기 알림 알림 미루기">⏰ 미루기</button>
             </div>
           </div>
           <button class="tl-caret" type="button" aria-expanded="false"
-                  aria-controls="tlDetail3" aria-label="무신사 ‘크림소다랩 오프숄더 롱슬리브’ 후기 알림 상세 펼치기">⌄</button>
+                  aria-controls="tlDetail4" aria-label="무신사 ‘크림소다랩 오프숄더 롱슬리브’ 후기 알림 상세 펼치기">⌄</button>
         </li>
         <li class="tl-item" data-date="2026-12-04T08:00" data-done-key="2026-12-04|6시반 경락" data-short="6시반 경락">
           <button class="tl-check" type="button" aria-pressed="false"
                   aria-label="6시반 경락 완료 체크"><span aria-hidden="true">✓</span></button>
           <div class="tl-main">
-            <button class="tl-row" type="button" aria-expanded="false" aria-controls="tlDetail4">
+            <button class="tl-row" type="button" aria-expanded="false" aria-controls="tlDetail5">
               <span class="tl-line1"><span class="tl-emoji" aria-hidden="true">📅</span>
                 <b class="tl-title">6시반 경락</b>
                 <span class="done-tag">완료</span></span>
@@ -853,20 +1010,20 @@
                 <span class="tl-when">12/4 금 08:00</span>
                 <span class="tl-tag">캘린더</span></span>
             </button>
-            <div class="tl-detail" id="tlDetail4">
+            <div class="tl-detail" id="tlDetail5">
               
               <button class="defer-btn" type="button" data-title="6시반 경락"
                 aria-label="6시반 경락 알림 미루기">⏰ 미루기</button>
             </div>
           </div>
           <button class="tl-caret" type="button" aria-expanded="false"
-                  aria-controls="tlDetail4" aria-label="6시반 경락 상세 펼치기">⌄</button>
+                  aria-controls="tlDetail5" aria-label="6시반 경락 상세 펼치기">⌄</button>
         </li>
         <li class="tl-item" data-date="2026-12-06T23:59" data-done-key="2026-12-06|쿠팡 리뷰 작성" data-short="쿠팡 리뷰">
           <button class="tl-check" type="button" aria-pressed="false"
                   aria-label="쿠팡 리뷰 작성 완료 체크"><span aria-hidden="true">✓</span></button>
           <div class="tl-main">
-            <button class="tl-row" type="button" aria-expanded="false" aria-controls="tlDetail5">
+            <button class="tl-row" type="button" aria-expanded="false" aria-controls="tlDetail6">
               <span class="tl-line1"><span class="tl-emoji" aria-hidden="true">⭐</span>
                 <b class="tl-title">쿠팡 리뷰 작성</b>
                 <span class="done-tag">완료</span></span>
@@ -874,20 +1031,20 @@
                 <span class="tl-when">12/6 일 23:59</span>
                 <span class="tl-tag">리뷰</span></span>
             </button>
-            <div class="tl-detail" id="tlDetail5">
+            <div class="tl-detail" id="tlDetail6">
               <p class="tl-note">이번 주 주말(12/6)까지 리뷰 작성하기</p>
               <button class="defer-btn" type="button" data-title="쿠팡 리뷰 작성"
                 aria-label="쿠팡 리뷰 작성 알림 미루기">⏰ 미루기</button>
             </div>
           </div>
           <button class="tl-caret" type="button" aria-expanded="false"
-                  aria-controls="tlDetail5" aria-label="쿠팡 리뷰 작성 상세 펼치기">⌄</button>
+                  aria-controls="tlDetail6" aria-label="쿠팡 리뷰 작성 상세 펼치기">⌄</button>
         </li>
         <li class="tl-item" data-date="2026-12-08T08:00" data-done-key="2026-12-08|상아언니" data-short="상아언니">
           <button class="tl-check" type="button" aria-pressed="false"
                   aria-label="상아언니 완료 체크"><span aria-hidden="true">✓</span></button>
           <div class="tl-main">
-            <button class="tl-row" type="button" aria-expanded="false" aria-controls="tlDetail6">
+            <button class="tl-row" type="button" aria-expanded="false" aria-controls="tlDetail7">
               <span class="tl-line1"><span class="tl-emoji" aria-hidden="true">📅</span>
                 <b class="tl-title">상아언니</b>
                 <span class="done-tag">완료</span></span>
@@ -895,20 +1052,20 @@
                 <span class="tl-when">12/8 화 08:00</span>
                 <span class="tl-tag">캘린더</span></span>
             </button>
-            <div class="tl-detail" id="tlDetail6">
+            <div class="tl-detail" id="tlDetail7">
               
               <button class="defer-btn" type="button" data-title="상아언니"
                 aria-label="상아언니 알림 미루기">⏰ 미루기</button>
             </div>
           </div>
           <button class="tl-caret" type="button" aria-expanded="false"
-                  aria-controls="tlDetail6" aria-label="상아언니 상세 펼치기">⌄</button>
+                  aria-controls="tlDetail7" aria-label="상아언니 상세 펼치기">⌄</button>
         </li>
         <li class="tl-item" data-date="2026-12-10T08:00" data-done-key="2026-12-10|전체회식" data-short="전체회식">
           <button class="tl-check" type="button" aria-pressed="false"
                   aria-label="전체회식 완료 체크"><span aria-hidden="true">✓</span></button>
           <div class="tl-main">
-            <button class="tl-row" type="button" aria-expanded="false" aria-controls="tlDetail7">
+            <button class="tl-row" type="button" aria-expanded="false" aria-controls="tlDetail8">
               <span class="tl-line1"><span class="tl-emoji" aria-hidden="true">📅</span>
                 <b class="tl-title">전체회식</b>
                 <span class="done-tag">완료</span></span>
@@ -916,20 +1073,20 @@
                 <span class="tl-when">12/10 목 08:00</span>
                 <span class="tl-tag">캘린더</span></span>
             </button>
-            <div class="tl-detail" id="tlDetail7">
+            <div class="tl-detail" id="tlDetail8">
               
               <button class="defer-btn" type="button" data-title="전체회식"
                 aria-label="전체회식 알림 미루기">⏰ 미루기</button>
             </div>
           </div>
           <button class="tl-caret" type="button" aria-expanded="false"
-                  aria-controls="tlDetail7" aria-label="전체회식 상세 펼치기">⌄</button>
+                  aria-controls="tlDetail8" aria-label="전체회식 상세 펼치기">⌄</button>
         </li>
         <li class="tl-item" data-date="2026-12-10T21:53" data-done-key="2026-12-10|베수비오 캐치테이블 예약 오픈 7분 전 알림" data-short="베수비오 예약">
           <button class="tl-check" type="button" aria-pressed="false"
                   aria-label="베수비오 캐치테이블 예약 오픈 7분 전 알림 완료 체크"><span aria-hidden="true">✓</span></button>
           <div class="tl-main">
-            <button class="tl-row" type="button" aria-expanded="false" aria-controls="tlDetail8">
+            <button class="tl-row" type="button" aria-expanded="false" aria-controls="tlDetail9">
               <span class="tl-line1"><span class="tl-emoji" aria-hidden="true">🍽️</span>
                 <b class="tl-title">베수비오 캐치테이블 예약 오픈 7분 전 알림</b>
                 <span class="done-tag">완료</span></span>
@@ -937,20 +1094,20 @@
                 <span class="tl-when">12/10 목 21:53</span>
                 <span class="tl-tag">선착순</span></span>
             </button>
-            <div class="tl-detail" id="tlDetail8">
+            <div class="tl-detail" id="tlDetail9">
               <p class="tl-note">예약 오픈 시각 7분 전에 알려 드려요</p>
               <button class="defer-btn" type="button" data-title="베수비오 캐치테이블 예약 오픈 7분 전 알림"
                 aria-label="베수비오 캐치테이블 예약 오픈 7분 전 알림 알림 미루기">⏰ 미루기</button>
             </div>
           </div>
           <button class="tl-caret" type="button" aria-expanded="false"
-                  aria-controls="tlDetail8" aria-label="베수비오 캐치테이블 예약 오픈 7분 전 알림 상세 펼치기">⌄</button>
+                  aria-controls="tlDetail9" aria-label="베수비오 캐치테이블 예약 오픈 7분 전 알림 상세 펼치기">⌄</button>
         </li>
         <li class="tl-item" data-date="2026-12-11T08:00" data-done-key="2026-12-11|6시반 경락" data-short="6시반 경락">
           <button class="tl-check" type="button" aria-pressed="false"
                   aria-label="6시반 경락 완료 체크"><span aria-hidden="true">✓</span></button>
           <div class="tl-main">
-            <button class="tl-row" type="button" aria-expanded="false" aria-controls="tlDetail9">
+            <button class="tl-row" type="button" aria-expanded="false" aria-controls="tlDetail10">
               <span class="tl-line1"><span class="tl-emoji" aria-hidden="true">📅</span>
                 <b class="tl-title">6시반 경락</b>
                 <span class="done-tag">완료</span></span>
@@ -958,20 +1115,20 @@
                 <span class="tl-when">12/11 금 08:00</span>
                 <span class="tl-tag">캘린더</span></span>
             </button>
-            <div class="tl-detail" id="tlDetail9">
+            <div class="tl-detail" id="tlDetail10">
               
               <button class="defer-btn" type="button" data-title="6시반 경락"
                 aria-label="6시반 경락 알림 미루기">⏰ 미루기</button>
             </div>
           </div>
           <button class="tl-caret" type="button" aria-expanded="false"
-                  aria-controls="tlDetail9" aria-label="6시반 경락 상세 펼치기">⌄</button>
+                  aria-controls="tlDetail10" aria-label="6시반 경락 상세 펼치기">⌄</button>
         </li>
         <li class="tl-item" data-date="2026-12-12T08:00" data-done-key="2026-12-12|지연영범청모 점심" data-short="지연영범청모 점심">
           <button class="tl-check" type="button" aria-pressed="false"
                   aria-label="지연영범청모 점심 완료 체크"><span aria-hidden="true">✓</span></button>
           <div class="tl-main">
-            <button class="tl-row" type="button" aria-expanded="false" aria-controls="tlDetail10">
+            <button class="tl-row" type="button" aria-expanded="false" aria-controls="tlDetail11">
               <span class="tl-line1"><span class="tl-emoji" aria-hidden="true">📅</span>
                 <b class="tl-title">지연영범청모 점심</b>
                 <span class="done-tag">완료</span></span>
@@ -979,20 +1136,20 @@
                 <span class="tl-when">12/12 토 08:00</span>
                 <span class="tl-tag">캘린더</span></span>
             </button>
-            <div class="tl-detail" id="tlDetail10">
+            <div class="tl-detail" id="tlDetail11">
               
               <button class="defer-btn" type="button" data-title="지연영범청모 점심"
                 aria-label="지연영범청모 점심 알림 미루기">⏰ 미루기</button>
             </div>
           </div>
           <button class="tl-caret" type="button" aria-expanded="false"
-                  aria-controls="tlDetail10" aria-label="지연영범청모 점심 상세 펼치기">⌄</button>
+                  aria-controls="tlDetail11" aria-label="지연영범청모 점심 상세 펼치기">⌄</button>
         </li>
         <li class="tl-item" data-date="2026-12-13T08:00" data-done-key="2026-12-13|메루 청모" data-short="메루 청모">
           <button class="tl-check" type="button" aria-pressed="false"
                   aria-label="메루 청모 완료 체크"><span aria-hidden="true">✓</span></button>
           <div class="tl-main">
-            <button class="tl-row" type="button" aria-expanded="false" aria-controls="tlDetail11">
+            <button class="tl-row" type="button" aria-expanded="false" aria-controls="tlDetail12">
               <span class="tl-line1"><span class="tl-emoji" aria-hidden="true">📅</span>
                 <b class="tl-title">메루 청모</b>
                 <span class="done-tag">완료</span></span>
@@ -1000,20 +1157,20 @@
                 <span class="tl-when">12/13 일 08:00</span>
                 <span class="tl-tag">캘린더</span></span>
             </button>
-            <div class="tl-detail" id="tlDetail11">
+            <div class="tl-detail" id="tlDetail12">
               
               <button class="defer-btn" type="button" data-title="메루 청모"
                 aria-label="메루 청모 알림 미루기">⏰ 미루기</button>
             </div>
           </div>
           <button class="tl-caret" type="button" aria-expanded="false"
-                  aria-controls="tlDetail11" aria-label="메루 청모 상세 펼치기">⌄</button>
+                  aria-controls="tlDetail12" aria-label="메루 청모 상세 펼치기">⌄</button>
         </li>
         <li class="tl-item" data-date="2026-12-19T10:00" data-done-key="2026-12-19|네이버 블로그 애드포스트 가입 알림" data-short="애드포스트">
           <button class="tl-check" type="button" aria-pressed="false"
                   aria-label="네이버 블로그 애드포스트 가입 알림 완료 체크"><span aria-hidden="true">✓</span></button>
           <div class="tl-main">
-            <button class="tl-row" type="button" aria-expanded="false" aria-controls="tlDetail12">
+            <button class="tl-row" type="button" aria-expanded="false" aria-controls="tlDetail13">
               <span class="tl-line1"><span class="tl-emoji" aria-hidden="true">📈</span>
                 <b class="tl-title">네이버 블로그 애드포스트 가입 알림</b>
                 <span class="done-tag">완료</span></span>
@@ -1021,20 +1178,20 @@
                 <span class="tl-when">12/19 토 10:00</span>
                 <span class="tl-tag">알림</span></span>
             </button>
-            <div class="tl-detail" id="tlDetail12">
+            <div class="tl-detail" id="tlDetail13">
               <p class="tl-note">가입 조건·수익 구조 함께 정리해 둘게요</p>
               <button class="defer-btn" type="button" data-title="네이버 블로그 애드포스트 가입 알림"
                 aria-label="네이버 블로그 애드포스트 가입 알림 알림 미루기">⏰ 미루기</button>
             </div>
           </div>
           <button class="tl-caret" type="button" aria-expanded="false"
-                  aria-controls="tlDetail12" aria-label="네이버 블로그 애드포스트 가입 알림 상세 펼치기">⌄</button>
+                  aria-controls="tlDetail13" aria-label="네이버 블로그 애드포스트 가입 알림 상세 펼치기">⌄</button>
         </li>
         <li class="tl-item" data-date="2026-12-21T08:00" data-done-key="2026-12-21|6시반 경락" data-short="6시반 경락">
           <button class="tl-check" type="button" aria-pressed="false"
                   aria-label="6시반 경락 완료 체크"><span aria-hidden="true">✓</span></button>
           <div class="tl-main">
-            <button class="tl-row" type="button" aria-expanded="false" aria-controls="tlDetail13">
+            <button class="tl-row" type="button" aria-expanded="false" aria-controls="tlDetail14">
               <span class="tl-line1"><span class="tl-emoji" aria-hidden="true">📅</span>
                 <b class="tl-title">6시반 경락</b>
                 <span class="done-tag">완료</span></span>
@@ -1042,20 +1199,20 @@
                 <span class="tl-when">12/21 월 08:00</span>
                 <span class="tl-tag">캘린더</span></span>
             </button>
-            <div class="tl-detail" id="tlDetail13">
+            <div class="tl-detail" id="tlDetail14">
               
               <button class="defer-btn" type="button" data-title="6시반 경락"
                 aria-label="6시반 경락 알림 미루기">⏰ 미루기</button>
             </div>
           </div>
           <button class="tl-caret" type="button" aria-expanded="false"
-                  aria-controls="tlDetail13" aria-label="6시반 경락 상세 펼치기">⌄</button>
+                  aria-controls="tlDetail14" aria-label="6시반 경락 상세 펼치기">⌄</button>
         </li>
         <li class="tl-item" data-date="2026-12-29T08:00" data-done-key="2026-12-29|6시반 쥬 일정" data-short="6시반 쥬 일정">
           <button class="tl-check" type="button" aria-pressed="false"
                   aria-label="6시반 쥬 일정 완료 체크"><span aria-hidden="true">✓</span></button>
           <div class="tl-main">
-            <button class="tl-row" type="button" aria-expanded="false" aria-controls="tlDetail14">
+            <button class="tl-row" type="button" aria-expanded="false" aria-controls="tlDetail15">
               <span class="tl-line1"><span class="tl-emoji" aria-hidden="true">📅</span>
                 <b class="tl-title">6시반 쥬 일정</b>
                 <span class="done-tag">완료</span></span>
@@ -1063,20 +1220,20 @@
                 <span class="tl-when">12/29 화 08:00</span>
                 <span class="tl-tag">캘린더</span></span>
             </button>
-            <div class="tl-detail" id="tlDetail14">
+            <div class="tl-detail" id="tlDetail15">
               
               <button class="defer-btn" type="button" data-title="6시반 쥬 일정"
                 aria-label="6시반 쥬 일정 알림 미루기">⏰ 미루기</button>
             </div>
           </div>
           <button class="tl-caret" type="button" aria-expanded="false"
-                  aria-controls="tlDetail14" aria-label="6시반 쥬 일정 상세 펼치기">⌄</button>
+                  aria-controls="tlDetail15" aria-label="6시반 쥬 일정 상세 펼치기">⌄</button>
         </li>
         <li class="tl-item is-repeat" data-done-key="daily|맞춤 아침 뉴스 브리핑" data-short="맞춤 아침 뉴스 브리핑">
           <button class="tl-check" type="button" aria-pressed="false"
                   aria-label="맞춤 아침 뉴스 브리핑 완료 체크"><span aria-hidden="true">✓</span></button>
           <div class="tl-main">
-            <button class="tl-row" type="button" aria-expanded="false" aria-controls="tlDetail15">
+            <button class="tl-row" type="button" aria-expanded="false" aria-controls="tlDetail16">
               <span class="tl-line1"><span class="tl-emoji" aria-hidden="true">📰</span>
                 <b class="tl-title">맞춤 아침 뉴스 브리핑</b>
                 <span class="done-tag">완료</span></span>
@@ -1084,14 +1241,14 @@
                 <span class="tl-when">매일 매일 08:00</span>
                 </span>
             </button>
-            <div class="tl-detail" id="tlDetail15">
+            <div class="tl-detail" id="tlDetail16">
               <p class="tl-note">골재·건축 / 주식·경제 / AI·개발 / 주요 뉴스 (야구 제외)</p>
               <button class="defer-btn" type="button" data-title="맞춤 아침 뉴스 브리핑"
                 aria-label="맞춤 아침 뉴스 브리핑 알림 미루기">⏰ 미루기</button>
             </div>
           </div>
           <button class="tl-caret" type="button" aria-expanded="false"
-                  aria-controls="tlDetail15" aria-label="맞춤 아침 뉴스 브리핑 상세 펼치기">⌄</button>
+                  aria-controls="tlDetail16" aria-label="맞춤 아침 뉴스 브리핑 상세 펼치기">⌄</button>
         </li></ul>
         <p class="tl-hint">행을 누르면 설명과 ⏰ 미루기가 펼쳐져요 · 왼쪽 동그라미를 누르면 완료 체크</p>
       </div>
@@ -1209,22 +1366,23 @@
     <!-- 설문·콘텐츠 -->
     <section class="panel" id="panel-more" role="tabpanel" aria-labelledby="tab-more" tabindex="0">
       <div class="card">
-        <div class="card-head"><h2>공공기관 설문·퀴즈 응모</h2><p>12월 1일 기준 확정 건</p></div>
+        <div class="card-head"><h2>공공기관 설문·퀴즈 응모</h2><p>12월 2일 기준 확정 건</p></div>
         <div class="sstat">
           <div id="svTodayCell"><b id="svToday">0</b><span>오늘 발표</span></div>
-          <div><b id="svLeft">16</b><span>남은 발표</span></div>
-          <div><b>44</b><span>미정·개별 안내</span></div>
-          <div><b>61</b><span>누적 응모</span></div>
+          <div><b id="svLeft">21</b><span>남은 발표</span></div>
+          <div><b>47</b><span>미정·개별 안내</span></div>
+          <div><b>69</b><span>누적 응모</span></div>
         </div>
         <div class="count-split">
           <div><b>42건</b><span>11/18 ~ 11/26 완료</span></div>
           <div><b>11건</b><span>11/30 완료</span></div>
-          <div><b>8건</b><span>오늘 12/1 완료</span></div>
+          <div><b>8건</b><span>12/1 완료</span></div>
+          <div><b>8건</b><span>오늘 12/2 완료</span></div>
         </div>
         <p class="foot-note">발표일은 응모할 때 공식 공지·폼 안내에서 확인된 날짜만 넣었어요. ‘남은 발표’에는 오늘 발표가 포함됩니다.</p>
       </div>
       <div class="card">
-        <div class="card-head"><h2>📅 다가오는 발표 일정</h2><p>날짜 확인 16건 · 날짜순</p></div>
+        <div class="card-head"><h2>📅 다가오는 발표 일정</h2><p>날짜 확인 21건 · 날짜순</p></div>
         <ul class="alist">
           <li class="aitem" data-ann="2026-12-02">
             <div class="adate"><b>12/02</b><span>수</span></div>
@@ -1271,6 +1429,16 @@
             <div class="amain"><b>문화체육관광부</b><em class="add" data-add></em><p>정책브리핑 「뉴스레터 솔직히 어떠세요?」</p></div>
             <span class="amail m1">T메일</span>
           </li>
+          <li class="aitem" data-ann="2026-12-09">
+            <div class="adate"><b>12/09</b><span>수</span></div>
+            <div class="amain"><b>원자력안전정보공유포털</b><em class="add" data-add></em><p>「2026 홍보·콘텐츠 접촉 경험 설문 이벤트」</p></div>
+            <span class="amail m1">T메일</span>
+          </li>
+          <li class="aitem" data-ann="2026-12-09">
+            <div class="adate"><b>12/09</b><span>수</span></div>
+            <div class="amain"><b>강릉시</b><em class="add" data-add></em><p>「대표홈페이지 이용실태 및 만족도」</p></div>
+            <span class="amail m1">T메일</span>
+          </li>
           <li class="aitem" data-ann="2026-12-11">
             <div class="adate"><b>12/11</b><span>금</span></div>
             <div class="amain"><b>서산시</b><em class="add" data-add></em><p>2026년 SNS 채널 만족도 설문조사</p></div>
@@ -1285,6 +1453,11 @@
             <div class="adate"><b>12/11</b><span>금</span></div>
             <div class="amain"><b>부천시</b><em class="add" data-add></em><p>「2026년 시정홍보 인지도 설문 조사」</p></div>
             <span class="amail m0">휴대폰</span>
+          </li>
+          <li class="aitem" data-ann="2026-12-15">
+            <div class="adate"><b>12/15</b><span>화</span></div>
+            <div class="amain"><b>한국양성평등교육진흥원</b><em class="add" data-add></em><p>「2026 기관 인지도 조사」</p></div>
+            <span class="amail m1">T메일</span>
           </li>
           <li class="aitem" data-ann="2026-12-16">
             <div class="adate"><b>12/16</b><span>수</span></div>
@@ -1306,18 +1479,28 @@
             <div class="amain"><b>국토안전관리원</b><em class="add" data-add></em><p>인지도 조사</p></div>
             <span class="amail m2">J메일(옛)</span>
           </li>
+          <li class="aitem" data-ann="2026-12-18">
+            <div class="adate"><b>12/18</b><span>금</span></div>
+            <div class="amain"><b>식품안전정보원</b><em class="add" data-add></em><p>「식품이력 퀴즈 – 이력제품 찾아보자!」</p></div>
+            <span class="amail m1">T메일</span>
+          </li>
+          <li class="aitem" data-ann="2026-12-24">
+            <div class="adate"><b>12/24</b><span>목</span></div>
+            <div class="amain"><b>성평등가족부</b><em class="add" data-add></em><p>「2026년도 대표 누리집 이용만족도 조사」</p></div>
+            <span class="amail m1">T메일</span>
+          </li>
           <li class="aitem is-range">
             <div class="adate"><b>12월</b><span>셋째 주</span></div>
             <div class="amain"><b>산림청</b><p>개청 60주년 기념 캐치프레이즈 설문조사</p></div>
             <span class="amail m0">휴대폰</span>
           </li></ul>
-        <p class="foot-note">초록 = T메일(지금 쓰는 주소) · 주황 = J메일(옛 주소) · 회색 = 이메일 없이 휴대폰으로 제출. 날짜가 공지에 없던 나머지 43건은 발표가 오면 개별 안내·문자로 와요.</p>
+        <p class="foot-note">초록 = T메일(지금 쓰는 주소) · 주황 = J메일(옛 주소) · 회색 = 이메일 없이 휴대폰으로 제출. 날짜가 공지에 없던 나머지 46건은 발표가 오면 개별 안내·문자로 와요.</p>
       </div>
       <details class="card fold" id="doneFold">
-        <summary><span>✅ 오늘 완료한 8건</span>
+        <summary><span>✅ 오늘(12/2) 완료한 8건</span>
           <span class="fopen">보기</span><span class="fchev" aria-hidden="true">⌄</span></summary>
         <div class="fold-body">
-          <ul class="done-list"><li><span class="num">1</span><div><b>한국여성인권진흥원</b><p>「2026년 여성폭력방지 정책 홍보 인지도 조사」</p></div></li><li><span class="num">2</span><div><b>한국콘텐츠진흥원</b><p>「2026년 공공데이터 수요조사」</p></div></li><li><span class="num">3</span><div><b>해양환경공단</b><p>2026 ESG 경영 실천을 위한 이해관계자 설문조사</p></div></li><li><span class="num">4</span><div><b>광진구시설관리공단</b><p>2026년 뉴미디어 만족도 조사</p></div></li><li><span class="num">5</span><div><b>중앙사회서비스원</b><p>2026 대표 홈페이지 이용자 만족도 조사</p></div></li><li><span class="num">6</span><div><b>부천시</b><p>「2026년 시정홍보 인지도 설문 조사」</p></div></li><li><span class="num">7</span><div><b>국가가뭄정보포털</b><p>만족도조사 이벤트</p></div></li><li><span class="num">8</span><div><b>문체부 국민소통실</b><p>「2026 정부 디지털 소통 활동 온라인 조사」 (직접 참여)</p></div></li></ul>
+          <ul class="done-list"><li><span class="num">1</span><div><b>원자력안전정보공유포털</b><p>「2026 홍보·콘텐츠 접촉 경험 설문 이벤트」</p></div></li><li><span class="num">2</span><div><b>성평등가족부</b><p>「2026년도 대표 누리집 이용만족도 조사」</p></div></li><li><span class="num">3</span><div><b>강릉시</b><p>「대표홈페이지 이용실태 및 만족도」</p></div></li><li><span class="num">4</span><div><b>식품안전정보원</b><p>「식품이력 퀴즈 – 이력제품 찾아보자!」</p></div></li><li><span class="num">5</span><div><b>중앙응급의료센터</b><p>「2026 SNS 이용 및 만족도 조사」</p></div></li><li><span class="num">6</span><div><b>국회예산정책처</b><p>「12월 재정퀴즈」</p></div></li><li><span class="num">7</span><div><b>경기관광공사</b><p>「2026 주요관광지 방문객 실태조사 통계 이용자 만족도」</p></div></li><li><span class="num">8</span><div><b>한국양성평등교육진흥원</b><p>「2026 기관 인지도 조사」</p></div></li></ul>
         </div>
       </details>
       <div class="two-col">
@@ -1334,13 +1517,13 @@
           </ul>
           <div class="mini">
             <div><b>쿠팡 쇼츠</b><span>테스트본 완료</span></div>
-            <div><b>티스토리</b><span>애드센스용 · 12/2 10:00</span></div>
+            <div><b>티스토리</b><span>애드센스용 · 12/3 10:00</span></div>
           </div>
         </div>
       </div>
       <div class="card">
         <div class="card-head"><h2>다음에 할 일</h2><p>콘텐츠 쪽 메모</p></div>
-        <p class="lede">12/2 오전 10:00 알림에 맞춰 티스토리 블로그를 열어 애드센스 승인용 글을 올리고, 쿠팡 쇼츠 테스트본 반응을 보고 이토리 시작 시점을 정하면 됩니다. 블로그는 공개 4편에 임시저장 1편(대구 선분)이 남아 있어요.</p>
+        <p class="lede">12/3 오전 10:00 티스토리 알림, 10:30 NICE 이용권 등록 알림에 맞춰 진행하면 됩니다. 티스토리 블로그를 열어 애드센스 승인용 글을 올리고, 쿠팡 쇼츠 테스트본 반응을 보고 이토리 시작 시점을 정하면 돼요. 블로그는 공개 4편에 임시저장 1편(대구 선분)이 남아 있어요.</p>
       </div>
       <div class="card">
         <div class="card-head"><h2>이 방 쓰는 법</h2><p>쥬 님만 보는 비서실</p></div>
@@ -1348,6 +1531,7 @@
           <div><b>방의 물건을 눌러요</b><p>달력·보드·선반·모니터를 누르면 그 기록이 아래에 열려요. 책상 뒤 꼬질이(토리)를 누르면 피클 앱이 열려요.</p></div>
           <div><b>음식 이름을 쳐요</b><p>식단 보드에서 이름을 넣으면 처방표 341개 항목과 대조해 먹어도 되는지 알려 드려요.</p></div>
           <div><b>날짜는 저절로 세요</b><p>일정마다 D-day가 오늘 날짜 기준으로 다시 계산되고, 완료한 일정은 체크해서 따로 남겨 둘 수 있어요.</p></div>
+          <div><b>기프티콘은 폰 안에만</b><p>🎁 기프티콘 탭에서 +로 바코드 사진을 담으면 이 폰 브라우저에만 저장되고, 깃허브로는 가지 않아요.</p></div>
         </div>
       </div>
     </section>
@@ -1440,12 +1624,31 @@
             <div class="news-links"><a href="https://www.hkhantimes.com/news/34141" target="_blank" rel="noopener noreferrer">홍콩한타임즈</a></div></li></ul>
       </div>
     </section>
+
+    <!-- ⑥ 기프티콘 -->
+    <section class="panel" id="panel-gift" role="tabpanel" aria-labelledby="tab-gift" tabindex="0">
+      <div class="card">
+        <div class="card-head"><h2>🎁 기프티콘 보관함</h2><p>받은 기프티콘을 한곳에</p></div>
+        <p class="gift-lock">🔒 이 기프티콘은 내 폰 브라우저 안에만 저장되며 외부/깃허브로 전송되지 않습니다.</p>
+        <div class="gift-top">
+          <button class="gift-add" id="giftAddBtn" type="button">+ 기프티콘 추가</button>
+          <span class="gift-count" id="giftCount">담은 기프티콘 0개</span>
+        </div>
+        <ul class="gift-list" id="giftList"></ul>
+        <p class="gift-empty" id="giftEmpty">아직 담긴 기프티콘이 없어요 · 위 버튼으로 바코드 사진을 담아 두면 결제할 때 바로 꺼내 볼 수 있어요.</p>
+        <details class="gift-done" id="giftDoneFold" hidden>
+          <summary><span>사용 완료 <b id="giftDoneCount">0</b>건</span><span class="gift-done-chev" aria-hidden="true">⌄</span></summary>
+          <ul class="gift-list" id="giftDoneList"></ul>
+        </details>
+        <p class="gift-note">사진은 최대 폭 900px · JPEG로 줄여 담아요. 브라우저 저장 공간을 비우면 함께 지워지니 중요한 기프티콘은 폰 갤러리에도 남겨 두세요.</p>
+      </div>
+    </section>
   </main>
 
   <footer>
     <b>토리(🌱)가 정리한 비서실</b><br>
     개인정보(이름·연락처·이메일·생년월일·회원번호)는 이 페이지에 담지 않았어요.<br>
-    마지막 정리 2026.12.02 08:07
+    마지막 정리 2026.12.02 18:00
   </footer>
 </div>
 
@@ -1476,6 +1679,51 @@
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="gift-overlay" id="giftAddOverlay" hidden>
+  <div class="gift-modal" role="dialog" aria-modal="true" aria-labelledby="giftFormTitle">
+    <h3 id="giftFormTitle">🎁 기프티콘 추가</h3>
+    <form id="giftForm" autocomplete="off" novalidate>
+      <label class="gift-drop" id="giftDrop" for="giftFile">
+        <input id="giftFile" type="file" accept="image/*">
+        <span id="giftDropEmpty"><b>바코드·쿠폰 사진 고르기</b><small>갤러리에서 고르면 최대 900px로 줄여 담아요</small></span>
+        <img id="giftPreview" alt="" hidden>
+      </label>
+      <label class="gift-field" for="giftName"><span>상품명·브랜드</span>
+        <input id="giftName" type="text" maxlength="60" placeholder="예: 스타벅스 아메리카노" enterkeyhint="next">
+      </label>
+      <label class="gift-field" for="giftExp"><span>유효기간 <em>(선택)</em></span>
+        <input id="giftExp" type="date">
+      </label>
+      <label class="gift-field" for="giftMemo"><span>메모 <em>(선택)</em></span>
+        <input id="giftMemo" type="text" maxlength="120" placeholder="예: 생일 선물 · 홀만 가능">
+      </label>
+      <p class="gift-err" id="giftErr" role="alert" hidden></p>
+      <div class="gift-form-actions">
+        <button class="gift-cancel" id="giftCancel" type="button">취소</button>
+        <button class="gift-save" id="giftSave" type="submit">담기</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="gift-overlay" id="giftViewOverlay" hidden>
+  <div class="gift-modal gift-view" role="dialog" aria-modal="true" aria-labelledby="giftViewName">
+    <div class="gift-view-head">
+      <b id="giftViewName">기프티콘</b>
+      <button class="gift-view-x" id="giftViewX" type="button" aria-label="확대 창 닫기">✕</button>
+    </div>
+    <button class="gift-view-img" id="giftViewBox" type="button" aria-label="사진 더 크게 보기">
+      <img id="giftViewImg" alt="">
+    </button>
+    <p class="gift-view-meta" id="giftViewMeta"></p>
+    <p class="gift-view-hint">사진을 누르면 더 크게 볼 수 있어요.</p>
+    <div class="gift-view-actions">
+      <button class="gift-view-done" id="giftViewDone" type="button" aria-pressed="false">사용 완료</button>
+      <button class="gift-view-close" id="giftViewClose" type="button">닫기</button>
+    </div>
+  </div>
+</div>
 
 
 <script>
@@ -1568,9 +1816,9 @@
       var parts = [];
       if(td.length) parts.push("오늘 " + td.join("·"));
       if(tm.length) parts.push("내일 " + tm.join("·"));
-      line.textContent = parts.join(" · ") + " · 설문 61건 챙기고 있어요!";
+      line.textContent = parts.join(" · ") + " · 설문 69건 챙기고 있어요!";
     } else {
-      line.textContent = "오늘 남은 알림은 없어요 · 설문 61건은 챙기고 있어요!";
+      line.textContent = "오늘 남은 알림은 없어요 · 설문 69건은 챙기고 있어요!";
     }
   }
   schedFacts();
@@ -2061,6 +2309,413 @@
       memoInput.focus();
     });
     memoRender(memoLoad());
+  })();
+
+
+  /* ── 🎁 기프티콘 보관함 (폰 브라우저 localStorage 전용) ─────────── */
+  (function(){
+    var KEY = "tori_gift_v1", MAX_W = 900, QUALITY = 0.85;
+    var listEl = document.getElementById("giftList");
+    if(!listEl) return;
+    var doneListEl = document.getElementById("giftDoneList");
+    var doneFold = document.getElementById("giftDoneFold");
+    var doneCountEl = document.getElementById("giftDoneCount");
+    var emptyEl = document.getElementById("giftEmpty");
+    var countEl = document.getElementById("giftCount");
+    var addBtn = document.getElementById("giftAddBtn");
+    var addOv = document.getElementById("giftAddOverlay");
+    var form = document.getElementById("giftForm");
+    var fileIn = document.getElementById("giftFile");
+    var dropEl = document.getElementById("giftDrop");
+    var dropEmpty = document.getElementById("giftDropEmpty");
+    var preview = document.getElementById("giftPreview");
+    var nameIn = document.getElementById("giftName");
+    var expIn = document.getElementById("giftExp");
+    var memoIn = document.getElementById("giftMemo");
+    var cancelBtn = document.getElementById("giftCancel");
+    var saveBtn = document.getElementById("giftSave");
+    var errEl = document.getElementById("giftErr");
+    var viewOv = document.getElementById("giftViewOverlay");
+    var viewName = document.getElementById("giftViewName");
+    var viewImg = document.getElementById("giftViewImg");
+    var viewBox = document.getElementById("giftViewBox");
+    var viewMeta = document.getElementById("giftViewMeta");
+    var viewDone = document.getElementById("giftViewDone");
+    var viewX = document.getElementById("giftViewX");
+    var viewClose = document.getElementById("giftViewClose");
+
+    var pending = null;          /* {img: dataURL} */
+    var viewId = null, lastFocus = null, busy = false;
+
+    function uid(){
+      return "g" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    }
+    function load(){
+      try{
+        var raw = localStorage.getItem(KEY), arr = raw ? JSON.parse(raw) : [];
+        if(!Array.isArray(arr)) return [];
+        return arr.filter(function(g){
+          return g && typeof g.id === "string" && typeof g.name === "string" && g.name;
+        }).map(function(g){
+          return {id: g.id, name: g.name, img: typeof g.img === "string" ? g.img : "",
+                  exp: typeof g.exp === "string" ? g.exp : "",
+                  memo: typeof g.memo === "string" ? g.memo : "",
+                  done: !!g.done, ts: +g.ts || 0};
+        });
+      }catch(e){ return []; }
+    }
+    function store(arr){
+      try{ localStorage.setItem(KEY, JSON.stringify(arr)); return true; }
+      catch(e){ return false; }
+    }
+    function todayNum(){
+      var d = new Date();
+      return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+    }
+    function expNum(iso){
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(iso || "")) return null;
+      var p = iso.split("-");
+      return Math.floor(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000);
+    }
+    function fmtExp(iso){
+      var p = iso.split("-");
+      return p[0] + "." + p[1] + "." + p[2];
+    }
+    function ddayText(iso){
+      var n = expNum(iso);
+      if(n === null) return null;
+      var left = n - todayNum();
+      if(left < 0) return {text: "만료", cls: "is-hot", left: left};
+      if(left === 0) return {text: "오늘까지", cls: "is-hot", left: left};
+      if(left <= 3) return {text: "D-" + left, cls: "is-hot", left: left};
+      if(left <= 7) return {text: "D-" + left, cls: "is-soon", left: left};
+      return {text: "D-" + left, cls: "", left: left};
+    }
+
+    /* ── 이미지: 최대 900px, JPEG 0.85 (바코드 선명도 유지) ── */
+    function shrink(file, cb){
+      var fr = new FileReader();
+      fr.onload = function(){
+        var im = new Image();
+        im.onload = function(){
+          try{
+            var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
+            if(!w || !h){ cb(null, "사진을 읽지 못했어요. 다른 사진으로 해 주세요."); return; }
+            var k = Math.min(1, MAX_W / w);
+            var cw = Math.max(1, Math.round(w * k)), ch = Math.max(1, Math.round(h * k));
+            var cv = document.createElement("canvas");
+            cv.width = cw; cv.height = ch;
+            var ctx = cv.getContext("2d");
+            ctx.fillStyle = "#FFFFFF";           /* 투명 PNG 가 검게 나오지 않게 */
+            ctx.fillRect(0, 0, cw, ch);
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = "high";
+            ctx.drawImage(im, 0, 0, cw, ch);
+            cb(cv.toDataURL("image/jpeg", QUALITY));
+          }catch(e){ cb(null, "사진을 줄이는 중 문제가 생겼어요. 다른 사진으로 해 주세요."); }
+        };
+        im.onerror = function(){ cb(null, "사진을 열지 못했어요. JPG·PNG 사진으로 다시 골라 주세요."); };
+        im.src = fr.result;
+      };
+      fr.onerror = function(){ cb(null, "사진을 읽지 못했어요. 다시 골라 주세요."); };
+      fr.readAsDataURL(file);
+    }
+
+    function setErr(msg){
+      if(!errEl) return;
+      errEl.textContent = msg || "";
+      errEl.hidden = !msg;
+    }
+    function paintPreview(){
+      if(pending && pending.img){
+        preview.src = pending.img;
+        preview.hidden = false;
+        if(dropEmpty) dropEmpty.hidden = true;
+        dropEl.classList.add("has-img");
+      }else{
+        preview.removeAttribute("src");
+        preview.hidden = true;
+        if(dropEmpty) dropEmpty.hidden = false;
+        dropEl.classList.remove("has-img");
+      }
+    }
+
+    /* ── 목록 ─────────────────────────────────────────── */
+    function sortActive(a, b){
+      var ea = expNum(a.exp), eb = expNum(b.exp);
+      if(ea !== null && eb !== null && ea !== eb) return ea - eb;
+      if(ea !== null && eb === null) return -1;
+      if(ea === null && eb !== null) return 1;
+      return (b.ts || 0) - (a.ts || 0);
+    }
+    function node(g){
+      var li = document.createElement("li");
+      li.className = "gift-item" + (g.done ? " is-done" : "") + (g.id === lastNew ? " is-fresh" : "");
+      li.setAttribute("data-id", g.id);
+
+      var thumb = document.createElement("button");
+      thumb.type = "button";
+      thumb.className = "gift-thumb";
+      thumb.setAttribute("data-act", "view");
+      thumb.setAttribute("aria-label", g.name + " 크게 보기");
+      if(g.img){
+        var im = document.createElement("img");
+        im.src = g.img;
+        im.alt = "";
+        im.loading = "lazy";
+        thumb.appendChild(im);
+      }else{
+        thumb.textContent = "🎁";
+      }
+
+      var info = document.createElement("div");
+      info.className = "gift-info";
+      var nm = document.createElement("button");
+      nm.type = "button";
+      nm.className = "gift-name";
+      nm.setAttribute("data-act", "view");
+      nm.textContent = g.name;
+      info.appendChild(nm);
+
+      var meta = document.createElement("div");
+      meta.className = "gift-meta";
+      if(g.exp){
+        var ex = document.createElement("span");
+        ex.className = "gift-exp";
+        ex.textContent = "~" + fmtExp(g.exp) + " 까지";
+        meta.appendChild(ex);
+        var dd = ddayText(g.exp);
+        if(dd){
+          var badge = document.createElement("span");
+          badge.className = "gift-dday" + (dd.cls ? " " + dd.cls : "");
+          badge.textContent = dd.text;
+          meta.appendChild(badge);
+        }
+      }else{
+        var noex = document.createElement("span");
+        noex.className = "gift-exp";
+        noex.textContent = "유효기간 미입력";
+        meta.appendChild(noex);
+      }
+      info.appendChild(meta);
+
+      if(g.memo){
+        var mm = document.createElement("p");
+        mm.className = "gift-memo";
+        mm.textContent = g.memo;
+        info.appendChild(mm);
+      }
+
+      var acts = document.createElement("div");
+      acts.className = "gift-acts";
+      var use = document.createElement("button");
+      use.type = "button";
+      use.className = "gift-use";
+      use.setAttribute("data-act", "use");
+      use.setAttribute("aria-pressed", g.done ? "true" : "false");
+      use.textContent = g.done ? "사용 취소" : "사용 완료";
+      var del = document.createElement("button");
+      del.type = "button";
+      del.className = "gift-del";
+      del.setAttribute("data-act", "del");
+      del.setAttribute("aria-label", g.name + " 삭제");
+      del.textContent = "삭제";
+      acts.appendChild(use);
+      acts.appendChild(del);
+
+      li.appendChild(thumb);
+      li.appendChild(info);
+      li.appendChild(acts);
+      return li;
+    }
+
+    var lastNew = "";
+    function paint(){
+      var all = load();
+      var active = all.filter(function(g){ return !g.done; }).sort(sortActive);
+      var done = all.filter(function(g){ return g.done; }).sort(function(a, b){ return (b.ts || 0) - (a.ts || 0); });
+      listEl.textContent = "";
+      active.forEach(function(g){ listEl.appendChild(node(g)); });
+      doneListEl.textContent = "";
+      done.forEach(function(g){ doneListEl.appendChild(node(g)); });
+      if(emptyEl) emptyEl.hidden = all.length > 0;
+      if(countEl) countEl.textContent = "담은 기프티콘 " + active.length + "개";
+      if(doneCountEl) doneCountEl.textContent = String(done.length);
+      if(doneFold) doneFold.hidden = done.length === 0;
+    }
+
+    function getItem(id){
+      var arr = load();
+      for(var i = 0; i < arr.length; i++) if(arr[i].id === id) return arr[i];
+      return null;
+    }
+    function update(id, fn){
+      var arr = load();
+      for(var i = 0; i < arr.length; i++){
+        if(arr[i].id === id){ fn(arr[i]); break; }
+      }
+      if(!store(arr)) setErr("폰 저장 공간이 부족해 저장하지 못했어요.");
+      return arr;
+    }
+
+    /* ── 추가 모달 ────────────────────────────────────── */
+    function resetForm(){
+      pending = null;
+      if(form) form.reset();
+      paintPreview();
+      setErr("");
+      if(saveBtn) saveBtn.disabled = false;
+    }
+    function openAdd(){
+      lastFocus = document.activeElement;
+      resetForm();
+      addOv.hidden = false;
+      document.body.style.overflow = "hidden";
+      setTimeout(function(){ if(nameIn) nameIn.focus(); }, 30);
+    }
+    function closeAdd(){
+      addOv.hidden = true;
+      document.body.style.overflow = "";
+      if(lastFocus && lastFocus.focus) try{ lastFocus.focus(); }catch(e){}
+    }
+    addBtn.addEventListener("click", openAdd);
+    cancelBtn.addEventListener("click", closeAdd);
+    addOv.addEventListener("click", function(e){ if(e.target === addOv) closeAdd(); });
+
+    fileIn.addEventListener("change", function(){
+      var f = fileIn.files && fileIn.files[0];
+      if(!f) return;
+      if(!/^image\//.test(f.type || "")){
+        setErr("사진 파일(JPG·PNG)만 담을 수 있어요.");
+        fileIn.value = "";
+        return;
+      }
+      setErr("");
+      busy = true;
+      if(saveBtn) saveBtn.disabled = true;
+      shrink(f, function(dataUrl, err){
+        busy = false;
+        if(saveBtn) saveBtn.disabled = false;
+        if(!dataUrl){ setErr(err || "사진을 담지 못했어요."); fileIn.value = ""; return; }
+        pending = {img: dataUrl};
+        paintPreview();
+        if(!nameIn.value) nameIn.focus();
+      });
+    });
+
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      if(busy){ setErr("사진을 준비하고 있어요. 잠깐만 기다려 주세요."); return; }
+      var name = (nameIn.value || "").replace(/\s+/g, " ").trim();
+      if(!pending || !pending.img){ setErr("바코드·쿠폰 사진을 먼저 골라 주세요."); return; }
+      if(!name){ setErr("상품명을 적어 주세요. (예: 스타벅스 아메리카노)"); nameIn.focus(); return; }
+      var item = {id: uid(), name: name.slice(0, 60), img: pending.img,
+                  exp: (expIn.value || ""), memo: (memoIn.value || "").trim().slice(0, 120),
+                  done: false, ts: Date.now()};
+      var arr = load();
+      arr.push(item);
+      if(!store(arr)){
+        setErr("폰 저장 공간이 부족해 담지 못했어요. 사용 완료한 기프티콘을 지운 뒤 다시 담아 주세요.");
+        return;
+      }
+      lastNew = item.id;
+      closeAdd();
+      paint();
+      var el = listEl.querySelector('[data-id="' + item.id + '"]');
+      if(el && el.scrollIntoView) el.scrollIntoView({block: "nearest"});
+      setTimeout(function(){ lastNew = ""; var f = listEl.querySelector(".is-fresh");
+        if(f) f.classList.remove("is-fresh"); }, 1200);
+    });
+
+    /* ── 확대 모달 ────────────────────────────────────── */
+    function openView(id){
+      var g = getItem(id);
+      if(!g) return;
+      viewId = id;
+      lastFocus = document.activeElement;
+      viewName.textContent = g.name;
+      if(g.img){ viewImg.src = g.img; viewImg.alt = g.name + " 바코드 사진"; }
+      else{ viewImg.removeAttribute("src"); viewImg.alt = ""; }
+      viewBox.classList.remove("is-zoom");
+      var lines = [];
+      if(g.exp){
+        var dd = ddayText(g.exp);
+        lines.push("유효기간 ~" + fmtExp(g.exp) + (dd ? " · " + dd.text : ""));
+      }
+      if(g.memo) lines.push(g.memo);
+      lines.push(g.done ? "사용 완료로 표시돼 있어요." : "아직 사용 전이에요.");
+      viewMeta.textContent = lines.join("\n");
+      viewDone.setAttribute("aria-pressed", g.done ? "true" : "false");
+      viewDone.textContent = g.done ? "사용 취소" : "사용 완료";
+      viewOv.hidden = false;
+      document.body.style.overflow = "hidden";
+      setTimeout(function(){ viewClose.focus(); }, 30);
+    }
+    function closeView(){
+      viewOv.hidden = true;
+      document.body.style.overflow = "";
+      viewId = null;
+      if(lastFocus && lastFocus.focus) try{ lastFocus.focus(); }catch(e){}
+    }
+    viewX.addEventListener("click", closeView);
+    viewClose.addEventListener("click", closeView);
+    viewOv.addEventListener("click", function(e){ if(e.target === viewOv) closeView(); });
+    viewBox.addEventListener("click", function(){
+      viewBox.classList.toggle("is-zoom");
+    });
+    viewDone.addEventListener("click", function(){
+      if(!viewId) return;
+      var g = getItem(viewId);
+      if(!g) return;
+      var on = !g.done;
+      update(viewId, function(it){ it.done = on; });
+      viewDone.setAttribute("aria-pressed", on ? "true" : "false");
+      viewDone.textContent = on ? "사용 취소" : "사용 완료";
+      var dd = g.exp ? ddayText(g.exp) : null;
+      var lines = [];
+      if(g.exp) lines.push("유효기간 ~" + fmtExp(g.exp) + (dd ? " · " + dd.text : ""));
+      if(g.memo) lines.push(g.memo);
+      lines.push(on ? "사용 완료로 표시돼 있어요." : "아직 사용 전이에요.");
+      viewMeta.textContent = lines.join("\n");
+      paint();
+    });
+
+    /* ── 목록 클릭 (위임) ─────────────────────────────── */
+    function onAct(e){
+      var t = e.target.closest ? e.target.closest("[data-act]") : null;
+      if(!t) return;
+      var li = t.closest(".gift-item");
+      if(!li) return;
+      var id = li.getAttribute("data-id");
+      var g = getItem(id);
+      if(!g) return;
+      var act = t.getAttribute("data-act");
+      if(act === "view"){ openView(id); return; }
+      if(act === "use"){
+        var on = !g.done;
+        update(id, function(it){ it.done = on; });
+        paint();
+        return;
+      }
+      if(act === "del"){
+        if(!window.confirm("‘" + g.name + "’ 기프티콘을 지울까요? 되돌릴 수 없어요.")) return;
+        var arr = load().filter(function(x){ return x.id !== id; });
+        if(!store(arr)){ setErr("저장 공간 문제로 지우지 못했어요."); return; }
+        if(viewId === id) closeView();
+        paint();
+      }
+    }
+    listEl.addEventListener("click", onAct);
+    doneListEl.addEventListener("click", onAct);
+
+    document.addEventListener("keydown", function(e){
+      if(e.key !== "Escape" && e.key !== "Esc") return;
+      if(viewOv && !viewOv.hidden){ closeView(); return; }
+      if(addOv && !addOv.hidden){ closeAdd(); }
+    });
+    window.addEventListener("storage", function(e){ if(e.key === KEY) paint(); });
+
+    paint();
   })();
 
 
