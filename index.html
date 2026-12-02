@@ -694,6 +694,9 @@
   .gift-item.is-done{opacity:.55}
   .gift-item.is-done .gift-name{text-decoration:line-through;text-decoration-thickness:1.4px;
     text-decoration-color:rgba(17,24,39,.35)}
+  @media (min-width:760px){
+    .gift-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
   .gift-empty{margin:14px 2px;font-size:12px;line-height:1.6;color:#8A94A3;word-break:keep-all}
   .gift-done{margin-top:14px;border-top:1px solid #EFF1F5;padding-top:12px}
   .gift-done[hidden]{display:none}
@@ -1648,7 +1651,7 @@
   <footer>
     <b>토리(🌱)가 정리한 비서실</b><br>
     개인정보(이름·연락처·이메일·생년월일·회원번호)는 이 페이지에 담지 않았어요.<br>
-    마지막 정리 2026.12.02 18:00
+    마지막 정리 2026.12.02 18:02
   </footer>
 </div>
 
@@ -2539,7 +2542,7 @@
       doneListEl.textContent = "";
       done.forEach(function(g){ doneListEl.appendChild(node(g)); });
       if(emptyEl) emptyEl.hidden = all.length > 0;
-      if(countEl) countEl.textContent = "담은 기프티콘 " + active.length + "개";
+      if(countEl) countEl.textContent = "담은 기프티콘 " + all.length + "개";
       if(doneCountEl) doneCountEl.textContent = String(done.length);
       if(doneFold) doneFold.hidden = done.length === 0;
     }
