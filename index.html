@@ -304,7 +304,7 @@
   .fold .fold-body{padding:2px 15px 15px}
   .foot-note{margin:12px 0 0;font-size:11.5px;color:#5D7068}
 
-  /* 🦁 삼성 라이온즈 2027시즌 일정표 */
+  /* 🦁 삼성 라이온즈 2027시즌 일정표 — 월~일 7열 달력 그리드 */
   .lions-card{margin-top:14px}
   .lions-card > summary{gap:10px;padding:15px 16px}
   .lions-card > summary .lion-emoji{font-size:20px;line-height:1;flex:0 0 auto}
@@ -312,61 +312,82 @@
   .lions-card > summary .lion-st b{font-size:14.5px;font-weight:800;letter-spacing:-.02em;color:#243530}
   .lions-card > summary .lion-st small{font-size:11px;font-weight:600;color:var(--muted)}
   .lions-card .fold-body{padding:0 16px 16px}
-  .lion-top{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;margin:0 0 12px;font-size:11.5px;color:var(--muted);line-height:1.55}
-  .lion-top b{color:#243530}
-  .lion-top .lion-badge{margin-left:0}
-  .lion-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 1px 9px;scrollbar-width:none}
+  .lion-top{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;margin:0 0 10px;font-size:11.5px;color:#5D7068;line-height:1.5}
   .room-card .kicker{color:#F3C666}
   .room-card .hint{color:#CFE3D8}
-  .lion-tabs::-webkit-scrollbar{display:none}
-  .lion-tab{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:#52635C;border-radius:999px;
-    padding:7px 14px;font-family:inherit;font-size:12.5px;font-weight:750;letter-spacing:-.01em;cursor:pointer;
-    transition:background .16s,color .16s,border-color .16s}
-  .lion-tab:hover{border-color:#C9D3CE;color:#243530}
-  .lion-tab:focus-visible{outline:2px solid #2E7461;outline-offset:2px}
-  .lion-tab[aria-selected="true"]{background:#111827;border-color:#111827;color:#fff}
+  .lion-leg{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:750;color:#3B4A56;white-space:nowrap}
+  .lion-leg i{width:12px;height:12px;border-radius:3px;display:inline-block;flex:0 0 auto}
+  .lion-leg.home i{background:#FFFDF8;border:1.5px solid #074CA1}
+  .lion-leg.away i{background:#074CA1;border:1.5px solid #074CA1}
+  .lion-leg.special i{background:#14264D;border:1.5px solid #D9B25F}
+  .lion-tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:2px 0 10px}
+  .lion-tab{min-width:0;border:1px solid #DCE3EC;background:#fff;color:#52635C;border-radius:10px;
+    padding:7px 0;font-family:inherit;font-size:12px;font-weight:750;letter-spacing:-.02em;cursor:pointer;line-height:1.2;
+    white-space:nowrap;transition:background .16s,color .16s,border-color .16s}
+  .lion-tab:hover{border-color:#B9C6D6;color:#074CA1}
+  .lion-tab:focus-visible{outline:2px solid #074CA1;outline-offset:2px}
+  .lion-tab[aria-selected="true"]{background:#074CA1;border-color:#074CA1;color:#fff;box-shadow:0 8px 16px -12px rgba(7,76,161,.9)}
   .lion-panel{display:none}
   .lion-panel.is-on{display:block;animation:rise .22s ease both}
-  .lion-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;margin:2px 2px 9px;font-size:11.5px;font-weight:650;color:var(--muted)}
+  .lion-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;margin:0 2px 8px;font-size:11.5px;font-weight:650;color:var(--muted)}
   .lion-meta b{font-size:13px;font-weight:800;color:#243530;letter-spacing:-.02em;margin-right:2px}
   .lion-chip{font-size:10.5px;font-weight:750;border-radius:999px;padding:2px 8px}
-  .lion-chip.home{background:#E4F4EC;color:#1E6A55}
-  .lion-chip.away{background:#EAF0FB;color:#2A4F8F}
-  .lion-chip.special{background:#F5EFE3;color:#8A6A2A}
-  .lion-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-  .lion-row{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;background:#fff;border:1px solid #ECEEF2;
-    border-left:4px solid #2E9B77;border-radius:12px;padding:9px 11px;min-width:0}
-  .lion-row.away{border-left-color:#5B82C8}
-  .lion-row.special{border-left-color:#D8A15E;background:#FDF9F0}
-  .lion-date{flex:0 0 auto;font-size:12.5px;font-weight:750;letter-spacing:-.01em;color:#243530;white-space:nowrap}
-  .lion-vs{flex:1 1 70px;display:flex;align-items:center;gap:5px;min-width:0;font-size:13px;font-weight:750;color:#243530;letter-spacing:-.01em}
-  .lion-vs b{font-size:14px;font-weight:800}
-  .lion-tag{font-size:9.5px;font-weight:750;color:#7A8794;background:#F1F3F6;border-radius:6px;padding:1px 5px;white-space:nowrap}
-  .lion-badge{flex:0 0 auto;margin-left:auto;display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:750;
-    padding:3px 9px;border-radius:999px;white-space:nowrap;letter-spacing:-.01em}
-  .lion-badge.home{background:#E4F4EC;color:#1E6A55}
-  .lion-badge.away{background:#EAF0FB;color:#2A4F8F}
-  .lion-badge.special{background:#F5EFE3;color:#8A6A2A}
+  .lion-chip.home{background:#EEF3FB;color:#074CA1;border:1px solid #C9DAF3}
+  .lion-chip.away{background:#074CA1;color:#fff}
+  .lion-chip.special{background:#14264D;color:#F3D27E}
+  .lion-cal{border:1px solid #D5DEE9;border-radius:12px;overflow:hidden;background:#fff;padding:0 1px 1px}
+  .lion-wd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:#fff;margin:0 -1px}
+  .lion-wd span{padding:5px 0;text-align:center;font-size:10.5px;font-weight:800;letter-spacing:-.01em;
+    background:#074CA1;color:#fff;line-height:1.2}
+  .lion-week + .lion-week{margin-top:5px}
+  .lion-dates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:#fff}
+  .lion-date-cell{background:#E8ECF2;color:#33424F;text-align:center;font-size:10px;font-weight:750;
+    padding:3px 0;line-height:1.25;letter-spacing:-.03em;white-space:nowrap;overflow:hidden}
+  .lion-date-cell.out{color:#8494A3;background:#EEF1F5;font-weight:650}
+  .lion-date-cell.bd{background:#D7E6F8;color:#074CA1;font-weight:850}
+  .lion-games{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:#D5DEE9;
+    min-height:46px;margin-top:1px}
+  .lion-cell{display:block;background:#fff;min-height:46px}
+  .lion-game{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:5px 2px;
+    min-width:0;min-height:46px;text-align:center;overflow:hidden}
+  .lion-game b{display:block;max-width:100%;font-size:12px;font-weight:850;letter-spacing:-.03em;line-height:1.2;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lion-game small{display:block;font-size:9.5px;font-weight:750;line-height:1.15;letter-spacing:-.02em;white-space:nowrap}
+  .lion-game.home{background:#FFFDF8;color:#074CA1;box-shadow:inset 0 0 0 1.5px #074CA1}
+  .lion-game.home small{color:#0A5CB8}
+  .lion-game.away{background:#074CA1;color:#fff}
+  .lion-game.away small{color:#DCEAFF}
+  .lion-game.special{background:#14264D;color:#F3D27E;box-shadow:inset 0 0 0 1.5px #D9B25F}
+  .lion-game.special b{font-size:11.5px}
+  .lion-game.special small{color:#F3D27E}
   .lion-un{display:grid;grid-template-columns:1fr 1fr;gap:9px}
   .lion-unc{border:1px solid #ECEEF2;border-radius:13px;padding:11px 12px;background:#FBFCFD}
-  .lion-unc.home{border-color:#CFE9DE;background:#F6FBF8}
-  .lion-unc.away{border-color:#D6E2F7;background:#F7FAFE}
+  .lion-unc.home{border-color:#C9DAF3;background:#F6F9FE}
+  .lion-unc.away{border-color:#074CA1;background:#F3F7FD}
   .lion-unc h4{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:12.5px;font-weight:800;letter-spacing:-.02em;color:#243530}
   .lion-unc h4 span{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--muted)}
   .lion-chips{display:flex;flex-wrap:wrap;gap:5px}
   .lion-chips span{display:inline-flex;align-items:baseline;gap:3px;font-size:12px;font-weight:750;color:#243530;
     background:#fff;border:1px solid #E3E8EE;border-radius:8px;padding:4px 8px}
+  .lion-unc.home .lion-chips span{border-color:#C9DAF3;color:#074CA1}
+  .lion-unc.away .lion-chips span{background:#074CA1;border-color:#074CA1;color:#fff}
   .lion-chips small{font-size:10px;font-weight:650;color:var(--muted)}
+  .lion-unc.away .lion-chips small{color:#DCEAFF}
   .lion-note{margin:10px 0 0;font-size:11.5px;color:var(--muted);line-height:1.55}
   @media (max-width:600px){
     .lions-card > summary{padding:13px 13px}
     .lions-card .fold-body{padding:0 12px 13px}
-    .lion-row{padding:8px 9px;gap:4px 8px}
-    .lion-date{font-size:11.5px}
-    .lion-vs b{font-size:13px}
-    .lion-badge{font-size:10px;padding:3px 8px}
+    .lion-tabs{gap:3px}
+    .lion-tab{padding:7px 0;font-size:11px;border-radius:8px;letter-spacing:-.03em}
+    .lion-wd span{font-size:10px;padding:4px 0}
+    .lion-date-cell{font-size:9.5px;padding:2px 0}
+    .lion-games{min-height:42px}
+    .lion-cell{min-height:42px}
+    .lion-game{min-height:42px;padding:4px 1px}
+    .lion-game b{font-size:11px}
+    .lion-game small{font-size:9px}
+    .lion-game.special b{font-size:10.5px}
     .lion-un{grid-template-columns:1fr}
-    .lion-tabs{flex-wrap:wrap;overflow:visible;padding-bottom:4px}
   }
   /* 콘텐츠 */
   .two-col{display:grid;grid-template-columns:1fr 1fr;gap:13px}
@@ -486,6 +507,21 @@
   .done-tag{display:none;font-size:10.5px;font-weight:750;padding:3px 9px;border-radius:999px;
     background:#CBE0D5;color:#3D5F51;white-space:nowrap}
   .tl-item.is-done .done-tag{display:inline-flex}
+
+  /* ✅ 끝난 일정 — 완료 체크한 항목은 메인에서 숨기고 여기에 하루 동안 보관 */
+  .sched-done{margin-top:10px;border:1px dashed #D8DEE8;border-radius:14px;background:#FAFBFD;overflow:hidden}
+  .sched-done > summary{display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:10px 13px;cursor:pointer;list-style:none;font-size:12px;font-weight:750;color:#5B6675;
+    letter-spacing:-.02em}
+  .sched-done > summary::-webkit-details-marker{display:none}
+  .sched-done > summary b{font-weight:850;color:#374151}
+  .sched-done > summary:focus-visible{outline:2px solid #4FA98C;outline-offset:2px}
+  .sched-done-chev{font-size:11px;color:#8A94A3;transition:transform .16s}
+  .sched-done[open] > summary .sched-done-chev{transform:rotate(180deg)}
+  .sched-done-list{padding:0 9px 9px!important;gap:6px!important}
+  .sched-done-empty{margin:0;padding:2px 13px 12px;font-size:11.5px;color:#8A94A3;line-height:1.5}
+  .sched-done-list .tl-item{opacity:.78;background:#FDFDFE}
+  .sched-done-list .tl-item.is-done .tl-title{text-decoration-color:rgba(17,24,39,.3)}
 
   /* 미루기 모달 */
   .dm-overlay{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;
@@ -917,7 +953,6 @@
       </div>
     </div>
     <div class="top-actions">
-      <a class="talk-btn" href="https://pickle.com" target="_blank" rel="noopener noreferrer" onclick="return openPickleApp(event)"><span class="i" aria-hidden="true">💬</span>토리한테 바로 말 걸기</a>
       <div class="today"><span class="dot" aria-hidden="true"></span><span id="todayLabel">11월 30일 월요일</span></div>
     </div>
   </header>
@@ -936,9 +971,6 @@
       <div class="tbubble" id="toriBubble" style="position:static;margin:0;flex:1 1 220px;box-shadow:0 6px 18px rgba(0,0,0,0.28);border:1.5px solid #E3BE72;background:#FFFDF8;color:#243530">
         <b style="color:#B71C1C">🎅 토리</b><span id="toriLine" style="color:#243530">벽난로 앞에서 핫초코 마시는 중 ☕ 설문 127건 챙겼어요!</span>
       </div>
-      <a class="cozy-overlay-talk" style="position:static;flex:0 0 auto;background:#B71C1C;border-color:#F3C666;color:#FFFFFF" href="https://pickle.com" target="_blank" rel="noopener noreferrer" onclick="return openPickleApp(event)">
-        <span style="font-size:15px">💬</span> 토리한테 말 걸기
-      </a>
     </div>
     <div class="room-stats stats4">
       <div class="stat"><b id="statSched">0</b><span>남은 일정</span></div>
@@ -971,7 +1003,7 @@
     <section class="panel is-active" id="panel-schedule" role="tabpanel" aria-labelledby="tab-schedule" tabindex="0">
       <div class="sheet">
         <div class="sched-head"><h2>⏰ 일정·알림</h2><span class="sched-count" id="schedCount">남은 알림 0건</span></div>
-        <ul class="timeline">
+        <ul class="timeline" id="schedList">
         <li class="tl-item" data-date="2026-12-02T08:00" data-done-key="2026-12-02|예판마감" data-short="예판마감">
           <button class="tl-check" type="button" aria-pressed="false"
                   aria-label="예판마감 완료 체크"><span aria-hidden="true">✓</span></button>
@@ -1329,17 +1361,22 @@
           <button class="tl-caret" type="button" aria-expanded="false"
                   aria-controls="tlDetail16" aria-label="맞춤 아침 뉴스 브리핑 상세 펼치기">⌄</button>
         </li></ul>
-        <p class="tl-hint">행을 누르면 설명과 ⏰ 미루기가 펼쳐져요 · 왼쪽 동그라미를 누르면 완료 체크</p>
+        <p class="tl-hint">행을 누르면 설명과 ⏰ 미루기가 펼쳐져요 · 왼쪽 동그라미를 누르면 완료 체크 → 아래 '끝난 일정'으로 정리돼요</p>
+        <details class="sched-done" id="doneSchedFold">
+          <summary><span>✅ 끝난 일정 (<b id="doneSchedCount">0</b>건)</span><span class="sched-done-chev" aria-hidden="true">⌄</span></summary>
+          <ul class="timeline sched-done-list" id="doneSchedList" aria-label="오늘 끝낸 일정"></ul>
+          <p class="sched-done-empty" id="doneSchedEmpty">오늘 끝낸 일정이 없어요 · 체크한 항목은 여기에 하루 동안 모여요.</p>
+        </details>
       </div>
-      <details class="card fold lions-card" id="lions2027">
+      <details class="card fold lions-card" id="lions2027" open>
       <summary><span class="lion-emoji" aria-hidden="true">🦁</span>
         <span class="lion-st"><b>삼성 라이온즈 2027시즌 일정표</b><small>3월~8월 · 미편성 · 홈(대구) / 원정 구분</small></span>
-        <span class="fopen">보기</span><span class="fchev" aria-hidden="true">⌄</span></summary>
+        <span class="fopen">접기</span><span class="fchev" aria-hidden="true">⌄</span></summary>
       <div class="fold-body">
-        <p class="lion-top"><span class="lion-badge home">🏠 대구 홈</span><span class="lion-badge away">🚌 원정</span>
-          3월 20일(토) NC전(대구) 시작 · 원정 구장은 잠실·문학·고척·수원·대전·광주·사직·창원이에요.</p>
+        <p class="lion-top"><span class="lion-leg home"><i></i>대구 홈</span><span class="lion-leg away"><i></i>원정</span>
+          <span class="lion-leg special"><i></i>올스타전·휴식</span><span>3월 20일(토) NC전(대구) 시작</span></p>
         <div class="lion-tabs" role="tablist" aria-label="삼성 라이온즈 2027시즌 월별 일정"><button class="lion-tab" type="button" role="tab" id="lionTab-3" aria-controls="lionPanel-3" aria-selected="true" data-month="3">3월</button><button class="lion-tab" type="button" role="tab" id="lionTab-4" aria-controls="lionPanel-4" aria-selected="false" data-month="4">4월</button><button class="lion-tab" type="button" role="tab" id="lionTab-5" aria-controls="lionPanel-5" aria-selected="false" data-month="5">5월</button><button class="lion-tab" type="button" role="tab" id="lionTab-6" aria-controls="lionPanel-6" aria-selected="false" data-month="6">6월</button><button class="lion-tab" type="button" role="tab" id="lionTab-7" aria-controls="lionPanel-7" aria-selected="false" data-month="7">7월</button><button class="lion-tab" type="button" role="tab" id="lionTab-8" aria-controls="lionPanel-8" aria-selected="false" data-month="8">8월</button><button class="lion-tab" type="button" role="tab" id="lionTab-un" aria-controls="lionPanel-un" aria-selected="false" data-month="un">미편성</button></div>
-        <div class="lion-panel is-on" id="lionPanel-3" role="tabpanel" aria-labelledby="lionTab-3" data-month="3"><p class="lion-meta"><b>3월</b><span class="lion-chip home">🏠 홈 2</span><span class="lion-chip away">🚌 원정 2</span></p><ul class="lion-list"><li class="lion-row home"><span class="lion-date">3/20(토)~21(일)</span><span class="lion-vs"><b>NC</b></span><span class="lion-badge home">🏠 대구 홈</span></li><li class="lion-row home"><span class="lion-date">3/23(화)~25(목)</span><span class="lion-vs"><b>롯데</b></span><span class="lion-badge home">🏠 대구 홈</span></li><li class="lion-row away"><span class="lion-date">3/26(금)~28(일)</span><span class="lion-vs"><b>키움</b></span><span class="lion-badge away">🚌 고척 원정</span></li><li class="lion-row away"><span class="lion-date">3/30(화)~4/1(목)</span><span class="lion-vs"><b>LG</b></span><span class="lion-badge away">🚌 잠실 원정</span></li></ul></div><div class="lion-panel" id="lionPanel-4" role="tabpanel" aria-labelledby="lionTab-4" data-month="4"><p class="lion-meta"><b>4월</b><span class="lion-chip home">🏠 홈 5</span><span class="lion-chip away">🚌 원정 4</span></p><ul class="lion-list"><li class="lion-row home"><span class="lion-date">4/2(금)~4(일)</span><span class="lion-vs"><b>한화</b></span><span class="lion-badge home">🏠 대구 홈</span></li><li class="lion-row away"><span class="lion-date">4/6(화)~8(목)</span><span class="lion-vs"><b>KIA</b></span><span class="lion-badge away">🚌 광주 원정</span></li><li class="lion-row home"><span class="lion-date">4/9(금)~11(일)</span><span class="lion-vs"><b>KT</b></span><span class="lion-badge home">🏠 대구 홈</span></li><li class="lion-row away"><span class="lion-date">4/13(화)~15(목)</span><span class="lion-vs"><b>두산</b></span><span class="lion-badge away">🚌 잠실 원정</span></li><li class="lion-row away"><span class="lion-date">4/16(금)~18(일)</span><span class="lion-vs"><b>SSG</b></span><span class="lion-badge away">🚌 문학 원정</span></li><li class="lion-row home"><span class="lion-date">4/20(화)~22(목)</span><span class="lion-vs"><b>KIA</b></span><span class="lion-badge home">🏠 대구 홈</span></li><li class="lion-row away"><span class="lion-date">4/23(금)~25(일)</span><span class="lion-vs"><b>한화</b></span><span class="lion-badge away">🚌 대전 원정</span></li><li class="lion-row home"><span class="lion-date">4/27(화)~29(목)</span><span class="lion-vs"><b>LG</b></span><span class="lion-badge home">🏠 대구 홈</span></li><li class="lion-row home"><span class="lion-date">4/30(금)~5/2(일)</span><span class="lion-vs"><b>두산</b><span class="lion-tag">5월로</span></span><span class="lion-badge home">🏠 대구 홈</span></li></ul></div><div class="lion-panel" id="lionPanel-5" role="tabpanel" aria-labelledby="lionTab-5" data-month="5"><p class="lion-meta"><b>5월</b><span class="lion-chip home">🏠 홈 5</span><span class="lion-chip away">🚌 원정 4</span></p><ul class="lion-list"><li class="lion-row home"><span class="lion-date">4/30(금)~5/2(일)</span><span class="lion-vs"><b>두산</b><span class="lion-tag">4월부터</span></span><span class="lion-badge home">🏠 대구 홈</span></li><li class="lion-row away"><span class="lion-date">5/4(화)~6(목)</span><span class="lion-vs"><b>롯데</b></span><span class="lion-badge away">🚌 사직 원정</span></li><li class="lion-row home"><span class="lion-date">5/7(금)~9(일)</span><span class="lion-vs"><b>키움</b></span><span class="lion-badge home">🏠 대구 홈</span></li><li class="lion-row home"><span class="lion-date">5/11(화)~13(목)</span><span class="lion-vs"><b>SSG</b></span><span class="lion-badge home">🏠 대구 홈</span></li><li class="lion-row away"><span class="lion-date">5/14(금)~16(일)</span><span class="lion-vs"><b>NC</b></span><span class="lion-badge away">🚌 창원 원정</span></li><li class="lion-row away"><span class="lion-date">5/18(화)~20(목)</span><span class="lion-vs"><b>KT</b></span><span class="lion-badge away">🚌 수원 원정</span></li><li class="lion-row home"><span class="lion-date">5/21(금)~23(일)</span><span class="lion-vs"><b>SSG</b></span><span class="lion-badge home">🏠 대구 홈</span></li><li class="lion-row home"><span class="lion-date">5/25(화)~27(목)</span><span class="lion-vs"><b>LG</b></span><span class="lion-badge home">🏠 대구 홈</span></li><li class="lion-row away"><span class="lion-date">5/28(금)~30(일)</span><span class="lion-vs"><b>KT</b></span><span class="lion-badge away">🚌 수원 원정</span></li></ul></div><div class="lion-panel" id="lionPanel-6" role="tabpanel" aria-labelledby="lionTab-6" data-month="6"><p class="lion-meta"><b>6월</b><span class="lion-chip home">🏠 홈 3</span><span class="lion-chip away">🚌 원정 6</span></p><ul class="lion-list"><li class="lion-row away"><span class="lion-date">6/1(화)~3(목)</span><span class="lion-vs"><b>NC</b></span><span class="lion-badge away">🚌 창원 원정</span></li><li class="lion-row home"><span class="lion-date">6/4(금)~6(일)</span><span class="lion-vs"><b>키움</b></span><span class="lion-badge home">🏠 대구 홈</span></li><li class="lion-row away"><span class="lion-date">6/8(화)~10(목)</span><span class="lion-vs"><b>두산</b></span><span class="lion-badge away">🚌 잠실 원정</span></li><li class="lion-row away"><span class="lion-date">6/11(금)~13(일)</span><span class="lion-vs"><b>한화</b></span><span class="lion-badge away">🚌 대전 원정</span></li><li class="lion-row home"><span class="lion-date">6/15(화)~17(목)</span><span class="lion-vs"><b>KT</b></span><span class="lion-badge home">🏠 대구 홈</span></li><li class="lion-row away"><span class="lion-date">6/18(금)~20(일)</span><span class="lion-vs"><b>롯데</b></span><span class="lion-badge away">🚌 사직 원정</span></li><li class="lion-row home"><span class="lion-date">6/22(화)~24(목)</span><span class="lion-vs"><b>두산</b></span><span class="lion-badge home">🏠 대구 홈</span></li><li class="lion-row away"><span class="lion-date">6/25(금)~27(일)</span><span class="lion-vs"><b>KIA</b></span><span class="lion-badge away">🚌 광주 원정</span></li><li class="lion-row away"><span class="lion-date">6/29(화)~7/1(목)</span><span class="lion-vs"><b>키움</b><span class="lion-tag">7월로</span></span><span class="lion-badge away">🚌 고척 원정</span></li></ul></div><div class="lion-panel" id="lionPanel-7" role="tabpanel" aria-labelledby="lionTab-7" data-month="7"><p class="lion-meta"><b>7월</b><span class="lion-chip home">🏠 홈 4</span><span class="lion-chip away">🚌 원정 4</span><span class="lion-chip special">⭐ 올스타전 · ☕ 휴식일</span></p><ul class="lion-list"><li class="lion-row away"><span class="lion-date">6/29(화)~7/1(목)</span><span class="lion-vs"><b>키움</b><span class="lion-tag">6월부터</span></span><span class="lion-badge away">🚌 고척 원정</span></li><li class="lion-row special"><span class="lion-date">7/2(금)~4(일)</span><span class="lion-vs"><b>올스타전</b></span><span class="lion-badge special">⭐</span></li><li class="lion-row special"><span class="lion-date">7/5(월)~7(수)</span><span class="lion-vs"><b>휴식일</b></span><span class="lion-badge special">☕</span></li><li class="lion-row home"><span class="lion-date">7/8(목)~11(일)</span><span class="lion-vs"><b>NC</b><span class="lion-tag">4연전</span></span><span class="lion-badge home">🏠 대구 홈</span></li><li class="lion-row home"><span class="lion-date">7/13(화)~15(목)</span><span class="lion-vs"><b>한화</b></span><span class="lion-badge home">🏠 대구 홈</span></li><li class="lion-row away"><span class="lion-date">7/16(금)~18(일)</span><span class="lion-vs"><b>LG</b></span><span class="lion-badge away">🚌 잠실 원정</span></li><li class="lion-row away"><span class="lion-date">7/20(화)~22(목)</span><span class="lion-vs"><b>SSG</b></span><span class="lion-badge away">🚌 문학 원정</span></li><li class="lion-row home"><span class="lion-date">7/23(금)~25(일)</span><span class="lion-vs"><b>롯데</b></span><span class="lion-badge home">🏠 대구 홈</span></li><li class="lion-row home"><span class="lion-date">7/27(화)~29(목)</span><span class="lion-vs"><b>KIA</b></span><span class="lion-badge home">🏠 대구 홈</span></li><li class="lion-row away"><span class="lion-date">7/30(금)~8/1(일)</span><span class="lion-vs"><b>두산</b><span class="lion-tag">8월로</span></span><span class="lion-badge away">🚌 잠실 원정</span></li></ul></div><div class="lion-panel" id="lionPanel-8" role="tabpanel" aria-labelledby="lionTab-8" data-month="8"><p class="lion-meta"><b>8월</b><span class="lion-chip home">🏠 홈 4</span><span class="lion-chip away">🚌 원정 5</span></p><ul class="lion-list"><li class="lion-row away"><span class="lion-date">7/30(금)~8/1(일)</span><span class="lion-vs"><b>두산</b><span class="lion-tag">7월부터</span></span><span class="lion-badge away">🚌 잠실 원정</span></li><li class="lion-row away"><span class="lion-date">8/3(화)~5(목)</span><span class="lion-vs"><b>KT</b></span><span class="lion-badge away">🚌 수원 원정</span></li><li class="lion-row home"><span class="lion-date">8/6(금)~8(일)</span><span class="lion-vs"><b>KIA</b></span><span class="lion-badge home">🏠 대구 홈</span></li><li class="lion-row home"><span class="lion-date">8/10(화)~12(목)</span><span class="lion-vs"><b>NC</b></span><span class="lion-badge home">🏠 대구 홈</span></li><li class="lion-row away"><span class="lion-date">8/13(금)~15(일)</span><span class="lion-vs"><b>한화</b></span><span class="lion-badge away">🚌 대전 원정</span></li><li class="lion-row home"><span class="lion-date">8/17(화)~19(목)</span><span class="lion-vs"><b>키움</b></span><span class="lion-badge home">🏠 대구 홈</span></li><li class="lion-row home"><span class="lion-date">8/20(금)~22(일)</span><span class="lion-vs"><b>LG</b></span><span class="lion-badge home">🏠 대구 홈</span></li><li class="lion-row away"><span class="lion-date">8/24(화)~26(목)</span><span class="lion-vs"><b>SSG</b></span><span class="lion-badge away">🚌 문학 원정</span></li><li class="lion-row away"><span class="lion-date">8/27(금)~29(일)</span><span class="lion-vs"><b>롯데</b></span><span class="lion-badge away">🚌 사직 원정</span></li></ul></div><div class="lion-panel" id="lionPanel-un" role="tabpanel" aria-labelledby="lionTab-un" data-month="un"><div class="lion-un"><div class="lion-unc home"><h4>🏠 대구 홈<span>5개 팀</span></h4><div class="lion-chips"><span>두산</span><span>SSG</span><span>KT</span><span>한화</span><span>롯데</span></div></div><div class="lion-unc away"><h4>🚌 원정<span>4개 팀</span></h4><div class="lion-chips"><span>LG<small>잠실</small></span><span>키움<small>고척</small></span><span>KIA<small>광주</small></span><span>NC<small>창원</small></span></div></div></div><p class="lion-note">미편성 경기는 구단·KBO 편성 발표 뒤 확정돼요. 확정되면 여기에 채워 넣을게요.</p></div>
+        <div class="lion-panel is-on" id="lionPanel-3" role="tabpanel" aria-labelledby="lionTab-3" data-month="3"><p class="lion-meta"><b>3월</b><span class="lion-chip home">🏠 홈 2</span><span class="lion-chip away">🚌 원정 2</span></p><div class="lion-cal" role="group" aria-label="삼성 라이온즈 2027시즌 3월 달력"><div class="lion-wd" aria-hidden="true"><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span>일</span></div><div class="lion-week"><div class="lion-dates"><span class="lion-date-cell">1</span><span class="lion-date-cell">2</span><span class="lion-date-cell">3</span><span class="lion-date-cell">4</span><span class="lion-date-cell">5</span><span class="lion-date-cell">6</span><span class="lion-date-cell">7</span></div><div class="lion-games"><i class="lion-cell" aria-hidden="true"></i><i class="lion-cell" aria-hidden="true"></i><i class="lion-cell" aria-hidden="true"></i><i class="lion-cell" aria-hidden="true"></i><i class="lion-cell" aria-hidden="true"></i><i class="lion-cell" aria-hidden="true"></i><i class="lion-cell" aria-hidden="true"></i></div></div><div class="lion-week"><div class="lion-dates"><span class="lion-date-cell">8</span><span class="lion-date-cell">9</span><span class="lion-date-cell">10</span><span class="lion-date-cell">11</span><span class="lion-date-cell">12</span><span class="lion-date-cell">13</span><span class="lion-date-cell">14</span></div><div class="lion-games"><i class="lion-cell" aria-hidden="true"></i><i class="lion-cell" aria-hidden="true"></i><i class="lion-cell" aria-hidden="true"></i><i class="lion-cell" aria-hidden="true"></i><i class="lion-cell" aria-hidden="true"></i><i class="lion-cell" aria-hidden="true"></i><i class="lion-cell" aria-hidden="true"></i></div></div><div class="lion-week"><div class="lion-dates"><span class="lion-date-cell">15</span><span class="lion-date-cell">16</span><span class="lion-date-cell">17</span><span class="lion-date-cell">18</span><span class="lion-date-cell">19</span><span class="lion-date-cell">20</span><span class="lion-date-cell">21</span></div><div class="lion-games"><i class="lion-cell" aria-hidden="true"></i><i class="lion-cell" aria-hidden="true"></i><i class="lion-cell" aria-hidden="true"></i><i class="lion-cell" aria-hidden="true"></i><i class="lion-cell" aria-hidden="true"></i><div class="lion-game home" style="grid-column:span 2" aria-label="3/20~21 NC 대구 홈" title="3/20~21 NC 대구 홈"><b>NC</b><small>대구</small></div></div></div><div class="lion-week"><div class="lion-dates"><span class="lion-date-cell">22</span><span class="lion-date-cell">23</span><span class="lion-date-cell">24</span><span class="lion-date-cell">25</span><span class="lion-date-cell">26</span><span class="lion-date-cell">27</span><span class="lion-date-cell">28</span></div><div class="lion-games"><i class="lion-cell" aria-hidden="true"></i><div class="lion-game home" style="grid-column:span 3" aria-label="3/23~25 롯데 대구 홈" title="3/23~25 롯데 대구 홈"><b>롯데</b><small>대구</small></div><div class="lion-game away" style="grid-column:span 3" aria-label="3/26~28 키움 고척 원정" title="3/26~28 키움 고척 원정"><b>키움</b><small>고척</small></div></div></div><div class="lion-week"><div class="lion-dates"><span class="lion-date-cell">29</span><span class="lion-date-cell">30</span><span class="lion-date-cell">31</span><span class="lion-date-cell bd">4/1</span><span class="lion-date-cell out">2</span><span class="lion-date-cell out">3</span><span class="lion-date-cell out">4</span></div><div class="lion-games"><i class="lion-cell" aria-hidden="true"></i><div class="lion-game away" style="grid-column:span 3" aria-label="3/30~4/1 LG 잠실 원정" title="3/30~4/1 LG 잠실 원정"><b>LG</b><small>잠실</small></div><i class="lion-cell" aria-hidden="true"></i><i class="lion-cell" aria-hidden="true"></i><i class="lion-cell" aria-hidden="true"></i></div></div></div></div><div class="lion-panel" id="lionPanel-4" role="tabpanel" aria-labelledby="lionTab-4" data-month="4"><p class="lion-meta"><b>4월</b><span class="lion-chip home">🏠 홈 5</span><span class="lion-chip away">🚌 원정 5</span></p><div class="lion-cal" role="group" aria-label="삼성 라이온즈 2027시즌 4월 달력"><div class="lion-wd" aria-hidden="true"><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span>일</span></div><div class="lion-week"><div class="lion-dates"><span class="lion-date-cell out">29</span><span class="lion-date-cell out">30</span><span class="lion-date-cell out">31</span><span class="lion-date-cell">1</span><span class="lion-date-cell">2</span><span class="lion-date-cell">3</span><span class="lion-date-cell">4</span></div><div class="lion-games"><i class="lion-cell" aria-hidden="true"></i><div class="lion-game away" style="grid-column:span 3" aria-label="3/30~4/1 LG 잠실 원정" title="3/30~4/1 LG 잠실 원정"><b>LG</b><small>잠실</small></div><div class="lion-game home" style="grid-column:span 3" aria-label="4/2~4 한화 대구 홈" title="4/2~4 한화 대구 홈"><b>한화</b><small>대구</small></div></div></div><div class="lion-week"><div class="lion-dates"><span class="lion-date-cell">5</span><span class="lion-date-cell">6</span><span class="lion-date-cell">7</span><span class="lion-date-cell">8</span><span class="lion-date-cell">9</span><span class="lion-date-cell">10</span><span class="lion-date-cell">11</span></div><div class="lion-games"><i class="lion-cell" aria-hidden="true"></i><div class="lion-game away" style="grid-column:span 3" aria-label="4/6~8 KIA 광주 원정" title="4/6~8 KIA 광주 원정"><b>KIA</b><small>광주</small></div><div class="lion-game home" style="grid-column:span 3" aria-label="4/9~11 KT 대구 홈" title="4/9~11 KT 대구 홈"><b>KT</b><small>대구</small></div></div></div><div class="lion-week"><div class="lion-dates"><span class="lion-date-cell">12</span><span class="lion-date-cell">13</span><span class="lion-date-cell">14</span><span class="lion-date-cell">15</span><span class="lion-date-cell">16</span><span class="lion-date-cell">17</span><span class="lion-date-cell">18</span></div><div class="lion-games"><i class="lion-cell" aria-hidden="true"></i><div class="lion-game away" style="grid-column:span 3" aria-label="4/13~15 두산 잠실 원정" title="4/13~15 두산 잠실 원정"><b>두산</b><small>잠실</small></div><div class="lion-game away" style="grid-column:span 3" aria-label="4/16~18 SSG 문학 원정" title="4/16~18 SSG 문학 원정"><b>SSG</b><small>문학</small></div></div></div><div class="lion-week"><div class="lion-dates"><span class="lion-date-cell">19</span><span class="lion-date-cell">20</span><span class="lion-date-cell">21</span><span class="lion-date-cell">22</span><span class="lion-date-cell">23</span><span class="lion-date-cell">24</span><span class="lion-date-cell">25</span></div><div class="lion-games"><i class="lion-cell" aria-hidden="true"></i><div class="lion-game home" style="grid-column:span 3" aria-label="4/20~22 KIA 대구 홈" title="4/20~22 KIA 대구 홈"><b>KIA</b><small>대구</small></div><div class="lion-game away" style="grid-column:span 3" aria-label="4/23~25 한화 대전 원정" title="4/23~25 한화 대전 원정"><b>한화</b><small>대전</small></div></div></div><div class="lion-week"><div class="lion-dates"><span class="lion-date-cell">26</span><span class="lion-date-cell">27</span><span class="lion-date-cell">28</span><span class="lion-date-cell">29</span><span class="lion-date-cell">30</span><span class="lion-date-cell bd">5/1</span><span class="lion-date-cell out">2</span></div><div class="lion-games"><i class="lion-cell" aria-hidden="true"></i><div class="lion-game home" style="grid-column:span 3" aria-label="4/27~29 LG 대구 홈" title="4/27~29 LG 대구 홈"><b>LG</b><small>대구</small></div><div class="lion-game home" style="grid-column:span 3" aria-label="4/30~5/2 두산 대구 홈" title="4/30~5/2 두산 대구 홈"><b>두산</b><small>대구</small></div></div></div></div></div><div class="lion-panel" id="lionPanel-5" role="tabpanel" aria-labelledby="lionTab-5" data-month="5"><p class="lion-meta"><b>5월</b><span class="lion-chip home">🏠 홈 5</span><span class="lion-chip away">🚌 원정 4</span></p><div class="lion-cal" role="group" aria-label="삼성 라이온즈 2027시즌 5월 달력"><div class="lion-wd" aria-hidden="true"><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span>일</span></div><div class="lion-week"><div class="lion-dates"><span class="lion-date-cell out">26</span><span class="lion-date-cell out">27</span><span class="lion-date-cell out">28</span><span class="lion-date-cell out">29</span><span class="lion-date-cell out">30</span><span class="lion-date-cell">1</span><span class="lion-date-cell">2</span></div><div class="lion-games"><i class="lion-cell" aria-hidden="true"></i><i class="lion-cell" aria-hidden="true"></i><i class="lion-cell" aria-hidden="true"></i><i class="lion-cell" aria-hidden="true"></i><div class="lion-game home" style="grid-column:span 3" aria-label="4/30~5/2 두산 대구 홈" title="4/30~5/2 두산 대구 홈"><b>두산</b><small>대구</small></div></div></div><div class="lion-week"><div class="lion-dates"><span class="lion-date-cell">3</span><span class="lion-date-cell">4</span><span class="lion-date-cell">5</span><span class="lion-date-cell">6</span><span class="lion-date-cell">7</span><span class="lion-date-cell">8</span><span class="lion-date-cell">9</span></div><div class="lion-games"><i class="lion-cell" aria-hidden="true"></i><div class="lion-game away" style="grid-column:span 3" aria-label="5/4~6 롯데 사직 원정" title="5/4~6 롯데 사직 원정"><b>롯데</b><small>사직</small></div><div class="lion-game home" style="grid-column:span 3" aria-label="5/7~9 키움 대구 홈" title="5/7~9 키움 대구 홈"><b>키움</b><small>대구</small></div></div></div><div class="lion-week"><div class="lion-dates"><span class="lion-date-cell">10</span><span class="lion-date-cell">11</span><span class="lion-date-cell">12</span><span class="lion-date-cell">13</span><span class="lion-date-cell">14</span><span class="lion-date-cell">15</span><span class="lion-date-cell">16</span></div><div class="lion-games"><i class="lion-cell" aria-hidden="true"></i><div class="lion-game home" style="grid-column:span 3" aria-label="5/11~13 SSG 대구 홈" title="5/11~13 SSG 대구 홈"><b>SSG</b><small>대구</small></div><div class="lion-game away" style="grid-column:span 3" aria-label="5/14~16 NC 창원 원정" title="5/14~16 NC 창원 원정"><b>NC</b><small>창원</small></div></div></div><div class="lion-week"><div class="lion-dates"><span class="lion-date-cell">17</span><span class="lion-date-cell">18</span><span class="lion-date-cell">19</span><span class="lion-date-cell">20</span><span class="lion-date-cell">21</span><span class="lion-date-cell">22</span><span class="lion-date-cell">23</span></div><div class="lion-games"><i class="lion-cell" aria-hidden="true"></i><div class="lion-game away" style="grid-column:span 3" aria-label="5/18~20 KT 수원 원정" title="5/18~20 KT 수원 원정"><b>KT</b><small>수원</small></div><div class="lion-game home" style="grid-column:span 3" aria-label="5/21~23 SSG 대구 홈" title="5/21~23 SSG 대구 홈"><b>SSG</b><small>대구</small></div></div></div><div class="lion-week"><div class="lion-dates"><span class="lion-date-cell">24</span><span class="lion-date-cell">25</span><span class="lion-date-cell">26</span><span class="lion-date-cell">27</span><span class="lion-date-cell">28</span><span class="lion-date-cell">29</span><span class="lion-date-cell">30</span></div><div class="lion-games"><i class="lion-cell" aria-hidden="true"></i><div class="lion-game home" style="grid-column:span 3" aria-label="5/25~27 LG 대구 홈" title="5/25~27 LG 대구 홈"><b>LG</b><small>대구</small></div><div class="lion-game away" style="grid-column:span 3" aria-label="5/28~30 KT 수원 원정" title="5/28~30 KT 수원 원정"><b>KT</b><small>수원</small></div></div></div></div></div><div class="lion-panel" id="lionPanel-6" role="tabpanel" aria-labelledby="lionTab-6" data-month="6"><p class="lion-meta"><b>6월</b><span class="lion-chip home">🏠 홈 3</span><span class="lion-chip away">🚌 원정 6</span></p><div class="lion-cal" role="group" aria-label="삼성 라이온즈 2027시즌 6월 달력"><div class="lion-wd" aria-hidden="true"><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span>일</span></div><div class="lion-week"><div class="lion-dates"><span class="lion-date-cell out">31</span><span class="lion-date-cell">1</span><span class="lion-date-cell">2</span><span class="lion-date-cell">3</span><span class="lion-date-cell">4</span><span class="lion-date-cell">5</span><span class="lion-date-cell">6</span></div><div class="lion-games"><i class="lion-cell" aria-hidden="true"></i><div class="lion-game away" style="grid-column:span 3" aria-label="6/1~3 NC 창원 원정" title="6/1~3 NC 창원 원정"><b>NC</b><small>창원</small></div><div class="lion-game home" style="grid-column:span 3" aria-label="6/4~6 키움 대구 홈" title="6/4~6 키움 대구 홈"><b>키움</b><small>대구</small></div></div></div><div class="lion-week"><div class="lion-dates"><span class="lion-date-cell">7</span><span class="lion-date-cell">8</span><span class="lion-date-cell">9</span><span class="lion-date-cell">10</span><span class="lion-date-cell">11</span><span class="lion-date-cell">12</span><span class="lion-date-cell">13</span></div><div class="lion-games"><i class="lion-cell" aria-hidden="true"></i><div class="lion-game away" style="grid-column:span 3" aria-label="6/8~10 두산 잠실 원정" title="6/8~10 두산 잠실 원정"><b>두산</b><small>잠실</small></div><div class="lion-game away" style="grid-column:span 3" aria-label="6/11~13 한화 대전 원정" title="6/11~13 한화 대전 원정"><b>한화</b><small>대전</small></div></div></div><div class="lion-week"><div class="lion-dates"><span class="lion-date-cell">14</span><span class="lion-date-cell">15</span><span class="lion-date-cell">16</span><span class="lion-date-cell">17</span><span class="lion-date-cell">18</span><span class="lion-date-cell">19</span><span class="lion-date-cell">20</span></div><div class="lion-games"><i class="lion-cell" aria-hidden="true"></i><div class="lion-game home" style="grid-column:span 3" aria-label="6/15~17 KT 대구 홈" title="6/15~17 KT 대구 홈"><b>KT</b><small>대구</small></div><div class="lion-game away" style="grid-column:span 3" aria-label="6/18~20 롯데 사직 원정" title="6/18~20 롯데 사직 원정"><b>롯데</b><small>사직</small></div></div></div><div class="lion-week"><div class="lion-dates"><span class="lion-date-cell">21</span><span class="lion-date-cell">22</span><span class="lion-date-cell">23</span><span class="lion-date-cell">24</span><span class="lion-date-cell">25</span><span class="lion-date-cell">26</span><span class="lion-date-cell">27</span></div><div class="lion-games"><i class="lion-cell" aria-hidden="true"></i><div class="lion-game home" style="grid-column:span 3" aria-label="6/22~24 두산 대구 홈" title="6/22~24 두산 대구 홈"><b>두산</b><small>대구</small></div><div class="lion-game away" style="grid-column:span 3" aria-label="6/25~27 KIA 광주 원정" title="6/25~27 KIA 광주 원정"><b>KIA</b><small>광주</small></div></div></div><div class="lion-week"><div class="lion-dates"><span class="lion-date-cell">28</span><span class="lion-date-cell">29</span><span class="lion-date-cell">30</span><span class="lion-date-cell bd">7/1</span><span class="lion-date-cell out">2</span><span class="lion-date-cell out">3</span><span class="lion-date-cell out">4</span></div><div class="lion-games"><i class="lion-cell" aria-hidden="true"></i><div class="lion-game away" style="grid-column:span 3" aria-label="6/29~7/1 키움 고척 원정" title="6/29~7/1 키움 고척 원정"><b>키움</b><small>고척</small></div><i class="lion-cell" aria-hidden="true"></i><i class="lion-cell" aria-hidden="true"></i><i class="lion-cell" aria-hidden="true"></i></div></div></div></div><div class="lion-panel" id="lionPanel-7" role="tabpanel" aria-labelledby="lionTab-7" data-month="7"><p class="lion-meta"><b>7월</b><span class="lion-chip home">🏠 홈 4</span><span class="lion-chip away">🚌 원정 4</span><span class="lion-chip special">⭐ 올스타전 · ☕ 휴식</span></p><div class="lion-cal" role="group" aria-label="삼성 라이온즈 2027시즌 7월 달력"><div class="lion-wd" aria-hidden="true"><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span>일</span></div><div class="lion-week"><div class="lion-dates"><span class="lion-date-cell out">28</span><span class="lion-date-cell out">29</span><span class="lion-date-cell out">30</span><span class="lion-date-cell">1</span><span class="lion-date-cell">2</span><span class="lion-date-cell">3</span><span class="lion-date-cell">4</span></div><div class="lion-games"><i class="lion-cell" aria-hidden="true"></i><div class="lion-game away" style="grid-column:span 3" aria-label="6/29~7/1 키움 고척 원정" title="6/29~7/1 키움 고척 원정"><b>키움</b><small>고척</small></div><div class="lion-game special" style="grid-column:span 3" aria-label="7/2~4 올스타전" title="7/2~4 올스타전"><b>올스타전</b><small>⭐</small></div></div></div><div class="lion-week"><div class="lion-dates"><span class="lion-date-cell">5</span><span class="lion-date-cell">6</span><span class="lion-date-cell">7</span><span class="lion-date-cell">8</span><span class="lion-date-cell">9</span><span class="lion-date-cell">10</span><span class="lion-date-cell">11</span></div><div class="lion-games"><div class="lion-game special" style="grid-column:span 3" aria-label="7/5~7 휴식" title="7/5~7 휴식"><b>휴식</b><small>☕</small></div><div class="lion-game home" style="grid-column:span 4" aria-label="7/8~11 NC 대구 홈" title="7/8~11 NC 대구 홈"><b>NC</b><small>대구</small></div></div></div><div class="lion-week"><div class="lion-dates"><span class="lion-date-cell">12</span><span class="lion-date-cell">13</span><span class="lion-date-cell">14</span><span class="lion-date-cell">15</span><span class="lion-date-cell">16</span><span class="lion-date-cell">17</span><span class="lion-date-cell">18</span></div><div class="lion-games"><i class="lion-cell" aria-hidden="true"></i><div class="lion-game home" style="grid-column:span 3" aria-label="7/13~15 한화 대구 홈" title="7/13~15 한화 대구 홈"><b>한화</b><small>대구</small></div><div class="lion-game away" style="grid-column:span 3" aria-label="7/16~18 LG 잠실 원정" title="7/16~18 LG 잠실 원정"><b>LG</b><small>잠실</small></div></div></div><div class="lion-week"><div class="lion-dates"><span class="lion-date-cell">19</span><span class="lion-date-cell">20</span><span class="lion-date-cell">21</span><span class="lion-date-cell">22</span><span class="lion-date-cell">23</span><span class="lion-date-cell">24</span><span class="lion-date-cell">25</span></div><div class="lion-games"><i class="lion-cell" aria-hidden="true"></i><div class="lion-game away" style="grid-column:span 3" aria-label="7/20~22 SSG 문학 원정" title="7/20~22 SSG 문학 원정"><b>SSG</b><small>문학</small></div><div class="lion-game home" style="grid-column:span 3" aria-label="7/23~25 롯데 대구 홈" title="7/23~25 롯데 대구 홈"><b>롯데</b><small>대구</small></div></div></div><div class="lion-week"><div class="lion-dates"><span class="lion-date-cell">26</span><span class="lion-date-cell">27</span><span class="lion-date-cell">28</span><span class="lion-date-cell">29</span><span class="lion-date-cell">30</span><span class="lion-date-cell">31</span><span class="lion-date-cell bd">8/1</span></div><div class="lion-games"><i class="lion-cell" aria-hidden="true"></i><div class="lion-game home" style="grid-column:span 3" aria-label="7/27~29 KIA 대구 홈" title="7/27~29 KIA 대구 홈"><b>KIA</b><small>대구</small></div><div class="lion-game away" style="grid-column:span 3" aria-label="7/30~8/1 두산 잠실 원정" title="7/30~8/1 두산 잠실 원정"><b>두산</b><small>잠실</small></div></div></div></div></div><div class="lion-panel" id="lionPanel-8" role="tabpanel" aria-labelledby="lionTab-8" data-month="8"><p class="lion-meta"><b>8월</b><span class="lion-chip home">🏠 홈 4</span><span class="lion-chip away">🚌 원정 5</span></p><div class="lion-cal" role="group" aria-label="삼성 라이온즈 2027시즌 8월 달력"><div class="lion-wd" aria-hidden="true"><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span>일</span></div><div class="lion-week"><div class="lion-dates"><span class="lion-date-cell out">26</span><span class="lion-date-cell out">27</span><span class="lion-date-cell out">28</span><span class="lion-date-cell out">29</span><span class="lion-date-cell out">30</span><span class="lion-date-cell out">31</span><span class="lion-date-cell">1</span></div><div class="lion-games"><i class="lion-cell" aria-hidden="true"></i><i class="lion-cell" aria-hidden="true"></i><i class="lion-cell" aria-hidden="true"></i><i class="lion-cell" aria-hidden="true"></i><div class="lion-game away" style="grid-column:span 3" aria-label="7/30~8/1 두산 잠실 원정" title="7/30~8/1 두산 잠실 원정"><b>두산</b><small>잠실</small></div></div></div><div class="lion-week"><div class="lion-dates"><span class="lion-date-cell">2</span><span class="lion-date-cell">3</span><span class="lion-date-cell">4</span><span class="lion-date-cell">5</span><span class="lion-date-cell">6</span><span class="lion-date-cell">7</span><span class="lion-date-cell">8</span></div><div class="lion-games"><i class="lion-cell" aria-hidden="true"></i><div class="lion-game away" style="grid-column:span 3" aria-label="8/3~5 KT 수원 원정" title="8/3~5 KT 수원 원정"><b>KT</b><small>수원</small></div><div class="lion-game home" style="grid-column:span 3" aria-label="8/6~8 KIA 대구 홈" title="8/6~8 KIA 대구 홈"><b>KIA</b><small>대구</small></div></div></div><div class="lion-week"><div class="lion-dates"><span class="lion-date-cell">9</span><span class="lion-date-cell">10</span><span class="lion-date-cell">11</span><span class="lion-date-cell">12</span><span class="lion-date-cell">13</span><span class="lion-date-cell">14</span><span class="lion-date-cell">15</span></div><div class="lion-games"><i class="lion-cell" aria-hidden="true"></i><div class="lion-game home" style="grid-column:span 3" aria-label="8/10~12 NC 대구 홈" title="8/10~12 NC 대구 홈"><b>NC</b><small>대구</small></div><div class="lion-game away" style="grid-column:span 3" aria-label="8/13~15 한화 대전 원정" title="8/13~15 한화 대전 원정"><b>한화</b><small>대전</small></div></div></div><div class="lion-week"><div class="lion-dates"><span class="lion-date-cell">16</span><span class="lion-date-cell">17</span><span class="lion-date-cell">18</span><span class="lion-date-cell">19</span><span class="lion-date-cell">20</span><span class="lion-date-cell">21</span><span class="lion-date-cell">22</span></div><div class="lion-games"><i class="lion-cell" aria-hidden="true"></i><div class="lion-game home" style="grid-column:span 3" aria-label="8/17~19 키움 대구 홈" title="8/17~19 키움 대구 홈"><b>키움</b><small>대구</small></div><div class="lion-game home" style="grid-column:span 3" aria-label="8/20~22 LG 대구 홈" title="8/20~22 LG 대구 홈"><b>LG</b><small>대구</small></div></div></div><div class="lion-week"><div class="lion-dates"><span class="lion-date-cell">23</span><span class="lion-date-cell">24</span><span class="lion-date-cell">25</span><span class="lion-date-cell">26</span><span class="lion-date-cell">27</span><span class="lion-date-cell">28</span><span class="lion-date-cell">29</span></div><div class="lion-games"><i class="lion-cell" aria-hidden="true"></i><div class="lion-game away" style="grid-column:span 3" aria-label="8/24~26 SSG 문학 원정" title="8/24~26 SSG 문학 원정"><b>SSG</b><small>문학</small></div><div class="lion-game away" style="grid-column:span 3" aria-label="8/27~29 롯데 사직 원정" title="8/27~29 롯데 사직 원정"><b>롯데</b><small>사직</small></div></div></div></div></div><div class="lion-panel" id="lionPanel-un" role="tabpanel" aria-labelledby="lionTab-un" data-month="un"><div class="lion-un"><div class="lion-unc home"><h4>🏠 대구 홈<span>5개 팀</span></h4><div class="lion-chips"><span>두산</span><span>SSG</span><span>KT</span><span>한화</span><span>롯데</span></div></div><div class="lion-unc away"><h4>🚌 원정<span>4개 팀</span></h4><div class="lion-chips"><span>LG<small>잠실</small></span><span>키움<small>고척</small></span><span>KIA<small>광주</small></span><span>NC<small>창원</small></span></div></div></div><p class="lion-note">미편성 경기는 구단·KBO 편성 발표 뒤 확정돼요. 확정되면 여기에 채워 넣을게요.</p></div>
         <p class="foot-note">삼성 라이온즈 공식 인스타그램 2027시즌 일정표 기준 · 경기 시간과 구장은 편성·우천 순연에 따라 바뀔 수 있어요.</p>
       </div>
     </details>
@@ -1888,7 +1925,7 @@
   <footer>
     <b>토리(🌱)가 정리한 비서실</b><br>
     개인정보(이름·연락처·이메일·생년월일·회원번호)는 이 페이지에 담지 않았어요.<br>
-    마지막 정리 2026.12.18 17:26
+    마지막 정리 2026.12.18 17:35
   </footer>
 </div>
 
@@ -2266,11 +2303,17 @@
   }
   window.openPickleApp = openPickleApp;
 
-  /* ── 일정 완료 체크 (localStorage 유지) ─────────────── */
+  /* ── 일정 완료 체크 (localStorage 유지 · 메인에서 숨기고 '끝난 일정'에 오늘 하루 보관) ── */
   var DONE_KEY = "tori_office_done_v1";
   function dkToday(){
-    var d = new Date(), m = d.getMonth() + 1, day = d.getDate();
-    return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
+    /* Asia/Seoul 기준 오늘 날짜 YYYY-MM-DD */
+    try{
+      var s = new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Seoul", year:"numeric", month:"2-digit", day:"2-digit"}).format(new Date());
+      if(/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    }catch(e){}
+    var d = new Date(Date.now() + 9 * 60 * 60 * 1000);
+    var m = d.getUTCMonth() + 1, day = d.getUTCDate();
+    return d.getUTCFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
   }
   function dkLoad(){
     try{
@@ -2286,11 +2329,54 @@
     var k = li.getAttribute("data-done-key") || "";
     return k.indexOf("daily|") === 0 ? "daily:" + dkToday() + "|" + k.slice(6) : k;
   }
+  /* 저장값 호환: 새 포맷 {done:true, doneDate:'YYYY-MM-DD'} / 옛 포맷(1·true)은 오늘 체크로 간주 */
+  function dkEntry(v, today){
+    if(v === true || v === 1 || v === "1") return {done:true, doneDate:today};
+    if(v && typeof v === "object" && v.done){
+      var ok = typeof v.doneDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v.doneDate);
+      return {done:true, doneDate: ok ? v.doneDate : today};
+    }
+    return null;
+  }
   (function(){
     var items = document.querySelectorAll(".tl-item[data-done-key]");
     if(!items.length) return;
-    var map = dkLoad();
-    Array.prototype.forEach.call(items, function(li){
+    var today = dkToday();
+    var raw = dkLoad(), map = {}, changed = false;
+    Object.keys(raw).forEach(function(k){
+      var e = dkEntry(raw[k], today);
+      if(e && e.doneDate === today){
+        map[k] = {done:true, doneDate:today};
+        if(!(raw[k] && typeof raw[k] === "object" && raw[k].done === true && raw[k].doneDate === today)) changed = true;
+      }else{
+        changed = true;   /* 다음 날이 되면(어제 이전 체크) '끝난 일정'에서도 자동으로 비움 */
+      }
+    });
+    if(changed) dkSave(map);
+
+    var mainList = document.getElementById("schedList");
+    var doneList = document.getElementById("doneSchedList");
+    var doneCount = document.getElementById("doneSchedCount");
+    var doneEmpty = document.getElementById("doneSchedEmpty");
+
+    function syncDone(){
+      var n = doneList ? doneList.children.length : 0;
+      if(doneCount) doneCount.textContent = n;
+      if(doneEmpty) doneEmpty.hidden = n > 0;
+    }
+    /* 완료 항목은 메인 리스트에서 '끝난 일정'으로 옮기고, 체크 해제하면 원래 순서 자리로 되돌린다 */
+    function place(li, on){
+      if(!mainList || !doneList) return;
+      if(on){ doneList.appendChild(li); return; }
+      var ord = parseInt(li.getAttribute("data-sched-order") || "0", 10), ref = null;
+      Array.prototype.forEach.call(mainList.children, function(c){
+        if(ref) return;
+        if(parseInt(c.getAttribute("data-sched-order") || "0", 10) > ord) ref = c;
+      });
+      mainList.insertBefore(li, ref);
+    }
+    Array.prototype.forEach.call(items, function(li, idx){
+      li.setAttribute("data-sched-order", String(idx));
       var btn = li.querySelector(".tl-check");
       if(!btn) return;
       var key = dkKey(li);
@@ -2298,16 +2384,21 @@
         li.classList.toggle("is-done", on);
         btn.setAttribute("aria-pressed", on ? "true" : "false");
       }
-      paint(!!map[key]);
+      var initDone = !!(map[key] && map[key].done);
+      paint(initDone);
+      place(li, initDone);
       btn.addEventListener("click", function(){
         var on = !li.classList.contains("is-done");
         paint(on);
         var m = dkLoad();   /* 다른 탭에서 바뀐 값도 덮어쓰지 않게 다시 읽는다 */
-        if(on) m[key] = 1; else delete m[key];
+        if(on) m[key] = {done: true, doneDate: dkToday()}; else delete m[key];
         dkSave(m);
+        place(li, on);
+        syncDone();
         if(typeof schedFacts === "function") schedFacts();
       });
     });
+    syncDone();
     if(typeof schedFacts === "function") schedFacts();   /* 저장된 완료 상태 반영 후 숫자 맞추기 */
   })();
 
