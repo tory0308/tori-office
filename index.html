@@ -634,46 +634,69 @@
   .memo-preview-x:focus-visible{outline:2px solid #2E7461;outline-offset:2px}
   .memo-err{margin:8px 2px 0;font-size:11.5px;line-height:1.5;color:#B4322A;word-break:keep-all}
   .memo-err[hidden]{display:none}
-  .memo-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
-  .memo-item{display:flex;align-items:flex-start;gap:9px;padding:9px 10px 9px 11px;border-radius:13px;
+  /* ── 글·링크 메모: 슬림 1줄 리스트 ── */
+  .memo-sec[hidden]{display:none}
+  .memo-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .memo-item{display:flex;align-items:center;gap:8px;min-width:0;padding:7px 7px 7px 10px;border-radius:12px;
     background:#FBF8F2;border:1px solid #EFE9DE}
-  .memo-check{flex:0 0 auto;width:20px;height:20px;margin-top:1px;padding:0;box-sizing:border-box;
+  .memo-check{flex:0 0 auto;width:19px;height:19px;padding:0;box-sizing:border-box;
     border-radius:50%;border:1.7px solid #CBDCD4;background:#fff;color:transparent;
-    font-family:inherit;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;
+    font-family:inherit;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;
     cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .12s}
   .memo-check:hover{border-color:#79C8A9}
   .memo-check:active{transform:scale(.94)}
   .memo-check[aria-pressed="true"]{background:linear-gradient(160deg,#79C8A9,#47A886);
     border-color:#5DB694;color:#fff}
   .memo-check:focus-visible{outline:2px solid #4FA98C;outline-offset:2px}
-  .memo-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:8px}
-  .memo-body{min-width:0;font-size:12.5px;line-height:1.55;letter-spacing:-.01em;
-    color:#3B4A45;word-break:break-word;overflow-wrap:anywhere;white-space:pre-wrap}
-  .memo-body:empty{display:none}
-  .memo-body a{color:#2E7461;font-weight:650;text-decoration:underline;
+  .memo-body{flex:1 1 auto;min-width:0;display:block;font-size:12.5px;line-height:1.5;letter-spacing:-.01em;
+    color:#3B4A45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .memo-body a{color:#2E7461;font-weight:700;text-decoration:underline;
     text-decoration-thickness:1px;text-underline-offset:2px}
-  .memo-thumb{align-self:flex-start;display:block;width:72px;height:72px;padding:0;flex:0 0 auto;
-    border:1px solid #E6E0D5;border-radius:11px;overflow:hidden;background:#fff;cursor:zoom-in;
-    box-shadow:0 1px 2px rgba(17,24,39,.05);transition:transform .12s,box-shadow .15s}
-  .memo-thumb img{display:block;width:100%;height:100%;object-fit:cover}
-  .memo-thumb:hover{box-shadow:0 8px 16px -10px rgba(17,24,39,.55)}
-  .memo-thumb:active{transform:scale(.97)}
-  .memo-thumb:focus-visible{outline:2px solid #2E7461;outline-offset:2px}
-  .memo-item.is-done{opacity:.6}
+  .memo-item.is-done{opacity:.62}
   .memo-item.is-done .memo-body{text-decoration:line-through;
     text-decoration-thickness:1.2px;text-decoration-color:rgba(46,116,97,.55);color:var(--muted)}
-  .memo-del{flex:0 0 auto;width:26px;height:26px;padding:0;border:0;border-radius:50%;
-    background:transparent;color:#A9B5AF;font-family:inherit;font-size:16px;line-height:1;
+  .memo-del{flex:0 0 auto;width:24px;height:24px;padding:0;border:0;border-radius:50%;
+    background:transparent;color:#A9B5AF;font-family:inherit;font-size:15px;line-height:1;
     display:grid;place-items:center;cursor:pointer;transition:background .15s,color .15s}
   .memo-del:hover{background:#F2E9DC;color:#9C6047}
   .memo-del:focus-visible{outline:2px solid #4FA98C;outline-offset:2px}
+  /* ── 사진 메모: 갤러리 그리드 (모바일 2열 · PC 3열) ── */
+  .memo-photo-head{display:flex;align-items:baseline;gap:6px;margin:14px 2px 0;font-size:12px;font-weight:800;
+    letter-spacing:-.01em;color:#1E6A55}
+  .memo-photo-n{font-size:11px;font-weight:700;color:var(--muted)}
+  .memo-grid{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  .memo-shot-item{min-width:0;position:relative}
+  .memo-shot-card{position:relative;display:flex;flex-direction:column;height:100%;border-radius:13px;overflow:hidden;
+    background:#fff;border:1px solid #EFE9DE;box-shadow:0 1px 2px rgba(17,24,39,.04);transition:box-shadow .15s}
+  .memo-shot-card:hover{box-shadow:0 10px 20px -14px rgba(17,24,39,.45)}
+  .memo-shot{display:block;flex:1 1 auto;width:100%;aspect-ratio:4/3;margin:0;padding:0;border:0;background:#EFEDE7;
+    overflow:hidden;cursor:zoom-in}
+  .memo-shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s}
+  .memo-shot:hover img{transform:scale(1.035)}
+  .memo-shot:active img{transform:scale(1)}
+  .memo-shot:focus-visible{outline:2px solid #2E7461;outline-offset:-2px}
+  .memo-cap{margin:0;padding:6px 9px 7px;font-size:11.5px;line-height:1.4;letter-spacing:-.01em;color:#3B4A45;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .memo-shot-card .memo-check{position:absolute;top:6px;left:6px;z-index:2;width:25px;height:25px;font-size:12px;
+    border-color:rgba(255,255,255,.92);background:rgba(255,255,255,.88);color:transparent;
+    box-shadow:0 2px 7px -2px rgba(17,24,39,.4);
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+  .memo-shot-card .memo-check[aria-pressed="true"]{background:linear-gradient(160deg,#79C8A9,#47A886);
+    border-color:#fff;color:#fff}
+  .memo-shot-card .memo-del{position:absolute;top:6px;right:6px;z-index:2;width:25px;height:25px;font-size:14px;
+    background:rgba(255,255,255,.88);color:#6C7F78;box-shadow:0 2px 7px -2px rgba(17,24,39,.4);
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+  .memo-shot-card .memo-del:hover{background:#fff;color:#B4322A}
+  .memo-shot-item.is-done .memo-shot img{opacity:.5}
+  .memo-shot-item.is-done .memo-cap{color:var(--muted);text-decoration:line-through}
   .memo-empty{margin:10px 2px 0;font-size:11.5px;color:var(--muted)}
+  .memo-empty[hidden]{display:none}
   .memo-note{margin:12px 2px 0;font-size:11px;line-height:1.6;color:#8A94A3;word-break:keep-all}
   @media (max-width:560px){
     .memo-input{font-size:13px;padding:10px 12px}
     .memo-photo{padding:0 10px;font-size:12px}
     .memo-add{padding:0 15px;font-size:12.5px}
-    .memo-thumb{width:64px;height:64px}
+    .memo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
     .memo-preview img{width:42px;height:42px}
   }
 
@@ -1455,7 +1478,13 @@
           <button class="memo-preview-x" id="memoPreviewX" type="button" aria-label="첨부한 사진 빼기">✕</button>
         </div>
         <p class="memo-err" id="memoErr" role="alert" hidden></p>
-        <ul class="memo-list" id="memoList"></ul>
+        <div class="memo-sec" id="memoTextSec" hidden>
+          <ul class="memo-list" id="memoList"></ul>
+        </div>
+        <div class="memo-sec" id="memoPhotoSec" hidden>
+          <div class="memo-photo-head"><span>📷 사진 메모</span><span class="memo-photo-n" id="memoPhotoN"></span></div>
+          <ul class="memo-grid" id="memoGrid"></ul>
+        </div>
         <p class="memo-empty" id="memoEmpty">아직 비어 있어요 · 위에 적고 추가를 누르면 여기 쌓여요.</p>
         <p class="memo-note">📷 사진은 긴 변 540px · JPEG로 줄여 이 폰 브라우저에만 저장돼요. 외부·깃허브로 보내지 않아요.</p>
       </div>
@@ -2023,7 +2052,7 @@
   <footer>
     <b>토리(🌱)가 정리한 비서실</b><br>
     개인정보(이름·연락처·이메일·생년월일·회원번호)는 이 페이지에 담지 않았어요.<br>
-    마지막 정리 2026.12.20 10:30
+    마지막 정리 2026.12.21 00:15
   </footer>
 </div>
 
@@ -2666,6 +2695,10 @@
     var MEMO_MAX = 540, MEMO_Q = 0.72;   /* 긴 변 최대 540px · JPEG 72% */
     var memoList = document.getElementById("memoList");
     if(!memoList) return;
+    var memoGrid = document.getElementById("memoGrid");
+    var memoTextSec = document.getElementById("memoTextSec");
+    var memoPhotoSec = document.getElementById("memoPhotoSec");
+    var memoPhotoN = document.getElementById("memoPhotoN");
     var memoForm = document.getElementById("memoForm");
     var memoInput = document.getElementById("memoInput");
     var memoEmpty = document.getElementById("memoEmpty");
@@ -2707,8 +2740,17 @@
       memoErr.textContent = msg || "";
       memoErr.hidden = !msg;
     }
-    /* https://… 를 <a target=_blank rel=noopener noreferrer> 로 자동 변환 */
-    function memoFill(el, text){
+    /* 긴 URL → 도메인 + 경로만 : 예) 🔗 luckypeace.imweb.me/shop_view (탭하면 전체 URL이 새 탭으로 열림) */
+    function memoShort(url){
+      try{
+        var u = new URL(url);
+        var host = u.hostname.replace(/^www\./, "");
+        var path = (u.pathname && u.pathname !== "/") ? u.pathname.replace(/\/$/, "") : "";
+        return "🔗 " + host + path;
+      }catch(e){ return "🔗 " + url; }
+    }
+    /* https://… 를 <a target=_blank rel=noopener noreferrer> 로 자동 변환 (슬림 1줄용) */
+    function memoFillLine(el, text){
       var re = /(https?:\/\/[^\s<>"']+)/g, last = 0, m;
       el.textContent = "";
       while((m = re.exec(text))){
@@ -2717,7 +2759,8 @@
         while(/[.,;:!?)\]]$/.test(url)) url = url.slice(0, -1);
         var a = document.createElement("a");
         a.href = url;
-        a.textContent = url;
+        a.textContent = memoShort(url);
+        a.title = url;
         a.target = "_blank";
         a.rel = "noopener noreferrer";
         el.appendChild(a);
@@ -2725,6 +2768,7 @@
         last = m.index + m[1].length;
       }
       if(last < text.length) el.appendChild(document.createTextNode(text.slice(last)));
+      el.title = text;
     }
 
     /* ── 사진: 긴 변 최대 540px · JPEG 0.72 로 줄여 저장 ── */
@@ -2824,71 +2868,104 @@
       });
     }
 
-    function memoItem(it, arr){
-      var li = document.createElement("li");
-      li.className = "memo-item" + (it.done ? " is-done" : "");
-      li.setAttribute("data-id", it.id);
-
+    function memoToggle(it){
+      var cur = memoLoad();
+      for(var i = 0; i < cur.length; i++){
+        if(cur[i].id === it.id){ cur[i].done = !cur[i].done; break; }
+      }
+      memoSave(cur);
+      memoRender(cur);
+    }
+    function memoRemove(it){
+      var cur = memoLoad().filter(function(x){ return x.id !== it.id; });
+      memoSave(cur);
+      memoRender(cur);
+    }
+    function memoChk(it, label){
       var chk = document.createElement("button");
       chk.type = "button";
       chk.className = "memo-check";
       chk.setAttribute("aria-pressed", it.done ? "true" : "false");
-      chk.setAttribute("aria-label", "메모 완료 체크");
+      chk.setAttribute("aria-label", label);
       var tick = document.createElement("span");
       tick.setAttribute("aria-hidden", "true");
       tick.textContent = "✓";
       chk.appendChild(tick);
-
-      var main = document.createElement("div");
-      main.className = "memo-main";
-
-      var body = document.createElement("div");
-      body.className = "memo-body";
-      memoFill(body, it.text || "");
-      main.appendChild(body);
-
-      if(it.img){
-        var thumb = document.createElement("button");
-        thumb.type = "button";
-        thumb.className = "memo-thumb";
-        thumb.setAttribute("aria-label", "메모 사진 크게 보기");
-        var im = document.createElement("img");
-        im.src = it.img;
-        im.alt = it.text ? ("메모 사진: " + it.text.slice(0, 40)) : "메모 사진";
-        im.loading = "lazy";
-        thumb.appendChild(im);
-        thumb.addEventListener("click", function(){ openMemoView(it); });
-        main.appendChild(thumb);
-      }
-
+      chk.addEventListener("click", function(){ memoToggle(it); });
+      return chk;
+    }
+    function memoDel(it, label){
       var del = document.createElement("button");
       del.type = "button";
       del.className = "memo-del";
-      del.setAttribute("aria-label", "메모 삭제");
+      del.setAttribute("aria-label", label);
       del.innerHTML = "&times;";
+      del.addEventListener("click", function(){ memoRemove(it); });
+      return del;
+    }
 
-      chk.addEventListener("click", function(){
-        var cur = memoLoad();
-        for(var i = 0; i < cur.length; i++){
-          if(cur[i].id === it.id){ cur[i].done = !cur[i].done; break; }
-        }
-        memoSave(cur);
-        memoRender(cur);
-      });
-      del.addEventListener("click", function(){
-        var cur = memoLoad().filter(function(x){ return x.id !== it.id; });
-        memoSave(cur);
-        memoRender(cur);
-      });
+    /* 글·링크 메모: 슬림 1줄 리스트 */
+    function memoItem(it){
+      var li = document.createElement("li");
+      li.className = "memo-item" + (it.done ? " is-done" : "");
+      li.setAttribute("data-id", it.id);
 
-      li.appendChild(chk);
-      li.appendChild(main);
-      li.appendChild(del);
+      var body = document.createElement("div");
+      body.className = "memo-body";
+      memoFillLine(body, it.text || "");
+
+      li.appendChild(memoChk(it, "메모 완료 체크"));
+      li.appendChild(body);
+      li.appendChild(memoDel(it, "메모 삭제"));
       return li;
     }
+
+    /* 사진 메모: 갤러리 카드 (꽉 찬 썸네일 + 체크·삭제 오버레이 + 1줄 캡션) */
+    function memoShot(it){
+      var li = document.createElement("li");
+      li.className = "memo-shot-item" + (it.done ? " is-done" : "");
+      li.setAttribute("data-id", it.id);
+
+      var card = document.createElement("div");
+      card.className = "memo-shot-card";
+
+      var shot = document.createElement("button");
+      shot.type = "button";
+      shot.className = "memo-shot";
+      shot.setAttribute("aria-label", "메모 사진 크게 보기");
+      var im = document.createElement("img");
+      im.src = it.img;
+      im.alt = it.text ? ("메모 사진: " + it.text.slice(0, 40)) : "메모 사진";
+      im.loading = "lazy";
+      shot.appendChild(im);
+      shot.addEventListener("click", function(){ openMemoView(it); });
+
+      card.appendChild(shot);
+      card.appendChild(memoChk(it, "사진 메모 완료 체크"));
+      card.appendChild(memoDel(it, "사진 메모 삭제"));
+      if(it.text){
+        var cap = document.createElement("p");
+        cap.className = "memo-cap";
+        cap.textContent = it.text;
+        cap.title = it.text;
+        card.appendChild(cap);
+      }
+      li.appendChild(card);
+      return li;
+    }
+
     function memoRender(arr){
+      var texts = [], shots = [];
+      arr.forEach(function(it){ if(it.img) shots.push(it); else texts.push(it); });
       memoList.textContent = "";
-      arr.forEach(function(it){ memoList.appendChild(memoItem(it, arr)); });
+      texts.forEach(function(it){ memoList.appendChild(memoItem(it)); });
+      if(memoGrid){
+        memoGrid.textContent = "";
+        shots.forEach(function(it){ memoGrid.appendChild(memoShot(it)); });
+      }
+      if(memoTextSec) memoTextSec.hidden = texts.length === 0;
+      if(memoPhotoSec) memoPhotoSec.hidden = shots.length === 0;
+      if(memoPhotoN) memoPhotoN.textContent = shots.length + "장";
       if(memoEmpty) memoEmpty.hidden = arr.length > 0;
       if(typeof toriMemoCount === "function") toriMemoCount(arr.length);
     }
