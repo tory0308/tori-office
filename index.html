@@ -605,6 +605,15 @@
   .memo-input::placeholder{color:#9CA9A3}
   .memo-input:focus{outline:none;border-color:#9ED8C4;background:#fff;
     box-shadow:0 0 0 3px rgba(121,200,169,.16)}
+  .memo-photo{position:relative;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    padding:0 12px;border:1px solid #CFE0D9;border-radius:14px;background:#F6FBF9;color:#1E6A55;
+    font-size:12.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;
+    transition:background .15s,border-color .15s,transform .12s}
+  .memo-photo:hover{background:#ECF7F2;border-color:#9ED8C4}
+  .memo-photo:active{transform:scale(.97)}
+  .memo-photo:focus-within{outline:2px solid #2E7461;outline-offset:2px}
+  .memo-photo.is-busy{opacity:.55;pointer-events:none}
+  .memo-photo input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:0;top:0}
   .memo-add{flex:0 0 auto;font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.01em;
     color:#fff;border:0;border-radius:14px;padding:0 17px;cursor:pointer;
     background:linear-gradient(160deg,#79C8A9,#47A886);
@@ -612,6 +621,19 @@
   .memo-add:hover{filter:brightness(1.03)}
   .memo-add:active{transform:scale(.97)}
   .memo-add:focus-visible{outline:2px solid #2E7461;outline-offset:3px}
+  .memo-preview{display:flex;align-items:center;gap:9px;margin:9px 2px 0;padding:6px 8px 6px 6px;
+    max-width:240px;background:#F2FAF6;border:1px solid #D8EFE4;border-radius:13px}
+  .memo-preview[hidden]{display:none}
+  .memo-preview img{display:block;width:46px;height:46px;flex:0 0 auto;object-fit:cover;
+    border-radius:9px;border:1px solid #E3EFE9;background:#fff}
+  .memo-preview-cap{flex:1 1 auto;min-width:0;font-size:11px;font-weight:700;line-height:1.4;color:#1E6A55}
+  .memo-preview-x{flex:0 0 auto;width:24px;height:24px;padding:0;border:1px solid #DDEBE5;border-radius:50%;
+    background:#fff;color:#6C7F78;font-family:inherit;font-size:11px;line-height:1;cursor:pointer;
+    display:grid;place-items:center;transition:color .15s,border-color .15s}
+  .memo-preview-x:hover{color:#B4322A;border-color:#F0C9C4}
+  .memo-preview-x:focus-visible{outline:2px solid #2E7461;outline-offset:2px}
+  .memo-err{margin:8px 2px 0;font-size:11.5px;line-height:1.5;color:#B4322A;word-break:keep-all}
+  .memo-err[hidden]{display:none}
   .memo-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
   .memo-item{display:flex;align-items:flex-start;gap:9px;padding:9px 10px 9px 11px;border-radius:13px;
     background:#FBF8F2;border:1px solid #EFE9DE}
@@ -624,10 +646,19 @@
   .memo-check[aria-pressed="true"]{background:linear-gradient(160deg,#79C8A9,#47A886);
     border-color:#5DB694;color:#fff}
   .memo-check:focus-visible{outline:2px solid #4FA98C;outline-offset:2px}
-  .memo-body{flex:1 1 auto;min-width:0;font-size:12.5px;line-height:1.55;letter-spacing:-.01em;
+  .memo-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:8px}
+  .memo-body{min-width:0;font-size:12.5px;line-height:1.55;letter-spacing:-.01em;
     color:#3B4A45;word-break:break-word;overflow-wrap:anywhere;white-space:pre-wrap}
+  .memo-body:empty{display:none}
   .memo-body a{color:#2E7461;font-weight:650;text-decoration:underline;
     text-decoration-thickness:1px;text-underline-offset:2px}
+  .memo-thumb{align-self:flex-start;display:block;width:72px;height:72px;padding:0;flex:0 0 auto;
+    border:1px solid #E6E0D5;border-radius:11px;overflow:hidden;background:#fff;cursor:zoom-in;
+    box-shadow:0 1px 2px rgba(17,24,39,.05);transition:transform .12s,box-shadow .15s}
+  .memo-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+  .memo-thumb:hover{box-shadow:0 8px 16px -10px rgba(17,24,39,.55)}
+  .memo-thumb:active{transform:scale(.97)}
+  .memo-thumb:focus-visible{outline:2px solid #2E7461;outline-offset:2px}
   .memo-item.is-done{opacity:.6}
   .memo-item.is-done .memo-body{text-decoration:line-through;
     text-decoration-thickness:1.2px;text-decoration-color:rgba(46,116,97,.55);color:var(--muted)}
@@ -637,10 +668,33 @@
   .memo-del:hover{background:#F2E9DC;color:#9C6047}
   .memo-del:focus-visible{outline:2px solid #4FA98C;outline-offset:2px}
   .memo-empty{margin:10px 2px 0;font-size:11.5px;color:var(--muted)}
+  .memo-note{margin:12px 2px 0;font-size:11px;line-height:1.6;color:#8A94A3;word-break:keep-all}
   @media (max-width:560px){
     .memo-input{font-size:13px;padding:10px 12px}
+    .memo-photo{padding:0 10px;font-size:12px}
     .memo-add{padding:0 15px;font-size:12.5px}
+    .memo-thumb{width:64px;height:64px}
+    .memo-preview img{width:42px;height:42px}
   }
+
+  /* 메모 사진 확대 모달 */
+  .memo-view-overlay{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;
+    padding:18px;background:rgba(17,24,39,.55);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+  .memo-view-overlay[hidden]{display:none}
+  .memo-view-modal{position:relative;width:100%;max-width:520px;max-height:calc(100dvh - 36px);
+    display:flex;flex-direction:column;gap:8px;background:#fff;border-radius:18px;padding:12px;
+    box-shadow:0 24px 60px -30px rgba(17,24,39,.85)}
+  .memo-view-img{display:block;width:100%;max-height:calc(100dvh - 130px);object-fit:contain;
+    border-radius:12px;background:#F7F8FA}
+  .memo-view-cap{margin:0 2px;font-size:11.5px;line-height:1.55;color:#5B6675;
+    word-break:keep-all;white-space:pre-wrap;max-height:3.2em;overflow:auto}
+  .memo-view-cap:empty{display:none}
+  .memo-view-x{position:absolute;top:20px;right:20px;width:32px;height:32px;padding:0;border:1px solid #ECEEF2;
+    border-radius:50%;background:rgba(255,255,255,.95);color:#3B4A45;font-family:inherit;font-size:13px;
+    line-height:1;cursor:pointer;display:grid;place-items:center;
+    box-shadow:0 4px 10px -6px rgba(17,24,39,.55)}
+  .memo-view-x:hover{color:#B4322A}
+  .memo-view-x:focus-visible{outline:2px solid #111827;outline-offset:2px}
 
 
   /* ── 가독성 리디자인: 라이트그레이 바탕 + 흰 카드 + 알약 탭 ── */
@@ -1385,14 +1439,25 @@
     <!-- 메모 -->
     <section class="panel" id="panel-memo" role="tabpanel" aria-labelledby="tab-memo" tabindex="0">
       <div class="card memo-card">
-        <div class="card-head"><h2>📝 내 메모 &amp; 할 일</h2><p>링크도 붙여넣으면 바로 열려요</p></div>
+        <div class="card-head"><h2>📝 내 메모 &amp; 할 일</h2><p>링크도 붙여넣으면 바로 열려요 · 📷 사진도 붙일 수 있어요</p></div>
         <form class="memo-form" id="memoForm" autocomplete="off">
           <input class="memo-input" id="memoInput" type="text" maxlength="500" enterkeyhint="done"
                  placeholder="기억할 것, 링크를 적어 두세요" aria-label="메모 입력">
+          <label class="memo-photo" id="memoPhoto" title="사진 첨부">
+            <span aria-hidden="true">📷</span><span>사진</span>
+            <input id="memoFile" type="file" accept="image/*" aria-label="메모에 사진 첨부">
+          </label>
           <button class="memo-add" type="submit">추가</button>
         </form>
+        <div class="memo-preview" id="memoPreview" hidden>
+          <img id="memoPreviewImg" alt="첨부할 사진 미리보기">
+          <span class="memo-preview-cap">사진 첨부됨 · 추가를 누르면 저장돼요</span>
+          <button class="memo-preview-x" id="memoPreviewX" type="button" aria-label="첨부한 사진 빼기">✕</button>
+        </div>
+        <p class="memo-err" id="memoErr" role="alert" hidden></p>
         <ul class="memo-list" id="memoList"></ul>
         <p class="memo-empty" id="memoEmpty">아직 비어 있어요 · 위에 적고 추가를 누르면 여기 쌓여요.</p>
+        <p class="memo-note">📷 사진은 긴 변 540px · JPEG로 줄여 이 폰 브라우저에만 저장돼요. 외부·깃허브로 보내지 않아요.</p>
       </div>
     </section>
 
@@ -1958,7 +2023,7 @@
   <footer>
     <b>토리(🌱)가 정리한 비서실</b><br>
     개인정보(이름·연락처·이메일·생년월일·회원번호)는 이 페이지에 담지 않았어요.<br>
-    마지막 정리 2026.12.20 08:02
+    마지막 정리 2026.12.20 10:30
   </footer>
 </div>
 
@@ -1989,6 +2054,15 @@
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+<div class="memo-view-overlay" id="memoViewOverlay" hidden>
+  <div class="memo-view-modal" role="dialog" aria-modal="true" aria-labelledby="memoViewCap">
+    <button class="memo-view-x" id="memoViewX" type="button" aria-label="사진 확대 창 닫기">✕</button>
+    <img class="memo-view-img" id="memoViewImg" alt="메모에 첨부한 사진">
+    <p class="memo-view-cap" id="memoViewCap"></p>
+  </div>
+</div>
 
 <div class="gift-overlay" id="giftAddOverlay" hidden>
   <div class="gift-modal" role="dialog" aria-modal="true" aria-labelledby="giftFormTitle">
@@ -2586,26 +2660,52 @@
   }
 
 
-  /* ── 📝 메모장 (localStorage) ─────────────────────── */
+  /* ── 📝 메모장 (localStorage · 작은 사진 첨부) ─────────────── */
   (function(){
     var MEMO_KEY = "tori_office_memo_v1";
+    var MEMO_MAX = 540, MEMO_Q = 0.72;   /* 긴 변 최대 540px · JPEG 72% */
     var memoList = document.getElementById("memoList");
     if(!memoList) return;
     var memoForm = document.getElementById("memoForm");
     var memoInput = document.getElementById("memoInput");
     var memoEmpty = document.getElementById("memoEmpty");
+    var memoFile = document.getElementById("memoFile");
+    var memoPhoto = document.getElementById("memoPhoto");
+    var memoPreview = document.getElementById("memoPreview");
+    var memoPreviewImg = document.getElementById("memoPreviewImg");
+    var memoPreviewX = document.getElementById("memoPreviewX");
+    var memoErr = document.getElementById("memoErr");
+    var memoViewOv = document.getElementById("memoViewOverlay");
+    var memoViewImg = document.getElementById("memoViewImg");
+    var memoViewCap = document.getElementById("memoViewCap");
+    var memoViewX = document.getElementById("memoViewX");
+
+    var pendingImg = "", busy = false, viewLast = null;
 
     function memoLoad(){
       try{
         var raw = localStorage.getItem(MEMO_KEY), arr = raw ? JSON.parse(raw) : [];
         if(!Array.isArray(arr)) return [];
-        return arr.filter(function(it){ return it && typeof it.text === "string" && it.text; })
-                  .map(function(it){ return {id: String(it.id || ""), text: it.text, done: !!it.done}; });
+        return arr.filter(function(it){
+                 return it && ((typeof it.text === "string" && it.text) ||
+                               (typeof it.img === "string" && /^data:image\//.test(it.img)));
+               })
+               .map(function(it){
+                 return {id: String(it.id || ""),
+                         text: typeof it.text === "string" ? it.text : "",
+                         done: !!it.done,
+                         img: (typeof it.img === "string" && /^data:image\//.test(it.img)) ? it.img : ""};
+               });
       }catch(e){ return []; }
     }
     function memoSave(arr){
       try{ localStorage.setItem(MEMO_KEY, JSON.stringify(arr)); return true; }
       catch(e){ return false; }
+    }
+    function setMemoErr(msg){
+      if(!memoErr) return;
+      memoErr.textContent = msg || "";
+      memoErr.hidden = !msg;
     }
     /* https://… 를 <a target=_blank rel=noopener noreferrer> 로 자동 변환 */
     function memoFill(el, text){
@@ -2626,6 +2726,104 @@
       }
       if(last < text.length) el.appendChild(document.createTextNode(text.slice(last)));
     }
+
+    /* ── 사진: 긴 변 최대 540px · JPEG 0.72 로 줄여 저장 ── */
+    function shrinkPhoto(file, cb){
+      var fr = new FileReader();
+      fr.onload = function(){
+        var im = new Image();
+        im.onload = function(){
+          try{
+            var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
+            if(!w || !h){ cb(null, "사진을 읽지 못했어요. 다른 사진으로 해 주세요."); return; }
+            var k = Math.min(1, MEMO_MAX / Math.max(w, h));
+            var cw = Math.max(1, Math.round(w * k)), ch = Math.max(1, Math.round(h * k));
+            var cv = document.createElement("canvas");
+            cv.width = cw; cv.height = ch;
+            var ctx = cv.getContext("2d");
+            ctx.fillStyle = "#FFFFFF";           /* 투명 PNG 가 검게 나오지 않게 */
+            ctx.fillRect(0, 0, cw, ch);
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = "high";
+            ctx.drawImage(im, 0, 0, cw, ch);
+            cb(cv.toDataURL("image/jpeg", MEMO_Q));
+          }catch(e){ cb(null, "사진을 줄이는 중 문제가 생겼어요. 다른 사진으로 해 주세요."); }
+        };
+        im.onerror = function(){ cb(null, "사진을 열지 못했어요. JPG·PNG 사진으로 다시 골라 주세요."); };
+        im.src = fr.result;
+      };
+      fr.onerror = function(){ cb(null, "사진을 읽지 못했어요. 다시 골라 주세요."); };
+      fr.readAsDataURL(file);
+    }
+    function paintPreview(){
+      if(!memoPreview) return;
+      if(pendingImg){
+        if(memoPreviewImg) memoPreviewImg.src = pendingImg;
+        memoPreview.hidden = false;
+      }else{
+        if(memoPreviewImg) memoPreviewImg.removeAttribute("src");
+        memoPreview.hidden = true;
+      }
+    }
+    function clearPending(){
+      pendingImg = "";
+      if(memoFile) memoFile.value = "";
+      paintPreview();
+    }
+    if(memoFile) memoFile.addEventListener("change", function(){
+      var f = memoFile.files && memoFile.files[0];
+      if(!f) return;
+      if(!/^image\//i.test(f.type || "")){
+        setMemoErr("사진 파일(JPG·PNG)만 첨부할 수 있어요.");
+        memoFile.value = "";
+        return;
+      }
+      setMemoErr("");
+      busy = true;
+      if(memoPhoto) memoPhoto.classList.add("is-busy");
+      shrinkPhoto(f, function(dataUrl, err){
+        busy = false;
+        if(memoPhoto) memoPhoto.classList.remove("is-busy");
+        memoFile.value = "";
+        if(!dataUrl){ setMemoErr(err || "사진을 첨부하지 못했어요."); return; }
+        pendingImg = dataUrl;
+        paintPreview();
+        if(!memoInput.value) memoInput.focus();
+      });
+    });
+    if(memoPreviewX) memoPreviewX.addEventListener("click", function(){
+      clearPending();
+      setMemoErr("");
+      memoInput.focus();
+    });
+
+    /* ── 사진 확대 모달 ── */
+    function openMemoView(it){
+      if(!memoViewOv || !it || !it.img) return;
+      viewLast = document.activeElement;
+      memoViewImg.src = it.img;
+      memoViewImg.alt = it.text ? ("메모 사진: " + it.text.slice(0, 60)) : "메모에 첨부한 사진";
+      memoViewCap.textContent = it.text || "";
+      memoViewOv.hidden = false;
+      document.body.style.overflow = "hidden";
+      setTimeout(function(){ if(memoViewX) memoViewX.focus(); }, 30);
+    }
+    function closeMemoView(){
+      if(!memoViewOv || memoViewOv.hidden) return;
+      memoViewOv.hidden = true;
+      if(memoViewImg) memoViewImg.removeAttribute("src");
+      document.body.style.overflow = "";
+      if(viewLast && viewLast.focus){ try{ viewLast.focus(); }catch(e){} }
+      viewLast = null;
+    }
+    if(memoViewX) memoViewX.addEventListener("click", closeMemoView);
+    if(memoViewOv){
+      memoViewOv.addEventListener("click", function(e){ if(e.target === memoViewOv) closeMemoView(); });
+      document.addEventListener("keydown", function(e){
+        if((e.key === "Escape" || e.key === "Esc") && !memoViewOv.hidden) closeMemoView();
+      });
+    }
+
     function memoItem(it, arr){
       var li = document.createElement("li");
       li.className = "memo-item" + (it.done ? " is-done" : "");
@@ -2641,9 +2839,27 @@
       tick.textContent = "✓";
       chk.appendChild(tick);
 
+      var main = document.createElement("div");
+      main.className = "memo-main";
+
       var body = document.createElement("div");
       body.className = "memo-body";
-      memoFill(body, it.text);
+      memoFill(body, it.text || "");
+      main.appendChild(body);
+
+      if(it.img){
+        var thumb = document.createElement("button");
+        thumb.type = "button";
+        thumb.className = "memo-thumb";
+        thumb.setAttribute("aria-label", "메모 사진 크게 보기");
+        var im = document.createElement("img");
+        im.src = it.img;
+        im.alt = it.text ? ("메모 사진: " + it.text.slice(0, 40)) : "메모 사진";
+        im.loading = "lazy";
+        thumb.appendChild(im);
+        thumb.addEventListener("click", function(){ openMemoView(it); });
+        main.appendChild(thumb);
+      }
 
       var del = document.createElement("button");
       del.type = "button";
@@ -2666,7 +2882,7 @@
       });
 
       li.appendChild(chk);
-      li.appendChild(body);
+      li.appendChild(main);
       li.appendChild(del);
       return li;
     }
@@ -2678,15 +2894,21 @@
     }
     memoForm.addEventListener("submit", function(e){
       e.preventDefault();
+      if(busy){ setMemoErr("사진을 준비하고 있어요. 잠깐만 기다려 주세요."); return; }
       var text = memoInput.value.replace(/\s+$/, "").replace(/^\s+/, "");
-      if(!text) { memoInput.focus(); return; }
+      if(!text && !pendingImg){ setMemoErr(""); memoInput.focus(); return; }
       if(text.length > 500) text = text.slice(0, 500);
       var arr = memoLoad();
       arr.unshift({id: "m" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-                   text: text, done: false});
-      if(!memoSave(arr)){ return; }
+                   text: text, done: false, img: pendingImg || ""});
+      if(!memoSave(arr)){
+        setMemoErr("폰 저장 공간이 부족해 저장하지 못했어요. 오래된 메모를 지우거나 사진을 빼고 다시 해 주세요.");
+        return;
+      }
       memoRender(arr);
       memoInput.value = "";
+      clearPending();
+      setMemoErr("");
       memoInput.focus();
     });
     memoRender(memoLoad());
