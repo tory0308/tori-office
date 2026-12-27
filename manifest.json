@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "토리 비서실",
-  "short_name": "토리 비서실",
-  "description": "쥬 님의 일정·식단·설문·콘텐츠 비서실",
+  "name": "토리 사옥",
+  "short_name": "토리 사옥",
+  "description": "쥬 님의 사옥 대시보드 — 일정·야구일정·식단·뉴스룸·설문",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
