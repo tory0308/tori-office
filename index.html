@@ -975,6 +975,163 @@
   }
 
 
+  /* ── 🏢 토리 사옥 (3D 단면도 탭) ─────────────────────────── */
+  .hq-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 12px}
+  .hq-kpis>div{background:#F7F8FA;border:1px solid #ECEEF2;border-radius:14px;padding:9px 4px;text-align:center;min-width:0}
+  .hq-kpis b{display:block;font-size:20px;font-weight:800;letter-spacing:-.03em;color:#111827;line-height:1.15;
+    font-variant-numeric:tabular-nums}
+  .hq-kpis span{display:block;font-size:10.5px;font-weight:650;color:#6B7280;margin-top:2px;white-space:nowrap}
+  .hq-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .hq-floors{display:inline-flex;align-items:center;gap:3px;background:#F1F3F6;padding:3px;border-radius:999px}
+  .hq-floor{border:0;background:transparent;border-radius:999px;padding:7px 12px;font-family:inherit;font-size:12.5px;
+    font-weight:750;letter-spacing:-.02em;color:#6B7280;cursor:pointer;transition:background .16s,color .16s}
+  .hq-floor.on{background:#111827;color:#fff;box-shadow:0 8px 16px -12px rgba(17,24,39,.85)}
+  .hq-floor:focus-visible{outline:2px solid #111827;outline-offset:2px}
+  .hq-lbl{border:1px solid #E1E5EC;background:#fff;border-radius:999px;padding:7px 12px;font-family:inherit;
+    font-size:12px;font-weight:750;letter-spacing:-.01em;color:#374151;cursor:pointer;white-space:nowrap}
+  .hq-lbl:active{transform:scale(.97)}
+  .hq-lbl:focus-visible{outline:2px solid #111827;outline-offset:2px}
+
+  .hq-stage{position:relative;width:100%;max-width:460px;aspect-ratio:3/4;margin:10px auto 0;overflow:hidden;
+    border-radius:16px;background:#fff;border:1px solid #EEF0F3;touch-action:pan-y}
+  .hq-stage.is-zoomed{touch-action:none;cursor:grab}
+  .hq-stage.is-dragging{cursor:grabbing}
+  .hq-canvas{position:absolute;left:50%;top:50%;width:100%;aspect-ratio:3/4;transform:translate(-50%,-50%);
+    transition:width .38s cubic-bezier(.22,1,.36,1),transform .38s cubic-bezier(.22,1,.36,1);will-change:transform,width}
+  .hq-canvas.no-anim{transition:none}
+  .hq-img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none;pointer-events:none}
+
+  .hq-pin{position:absolute;width:30px;height:30px;padding:0;margin:0;border:0;background:none;cursor:pointer;z-index:4;
+    transform:translate(-50%,-50%);font-family:inherit;color:#111827;-webkit-tap-highlight-color:transparent}
+  .hq-pin-dot{position:absolute;left:50%;top:50%;margin:-5px 0 0 -5px;width:10px;height:10px;box-sizing:border-box;border-radius:50%;
+    background:#1E6A55;border:2px solid #fff;box-shadow:0 2px 6px rgba(17,24,39,.4);transition:background .16s}
+  .hq-pin-chip{position:absolute;top:2px;left:25px;display:inline-flex;align-items:center;gap:4px;height:26px;
+    padding:0 8px;border-radius:999px;background:rgba(255,255,255,.96);border:1px solid rgba(17,24,39,.10);
+    font-size:11.5px;font-weight:750;letter-spacing:-.02em;white-space:nowrap;color:#1B2430;
+    box-shadow:0 6px 16px -8px rgba(17,24,39,.4);transition:opacity .2s,background .16s,color .16s}
+  .hq-pin[data-side="left"] .hq-pin-chip{left:auto;right:25px}
+  .hq-pin-n{font-style:normal;font-size:10px;font-weight:800;color:#1E6A55}
+  .hq-pin.on .hq-pin-chip{background:#111827;color:#fff;border-color:#111827}
+  .hq-pin.on .hq-pin-n{color:#7BE0B8}
+  .hq-pin.on .hq-pin-dot{background:#111827}
+  .hq-pin.dim{opacity:.22;pointer-events:none}
+  .hq-nolabel .hq-pin-chip{opacity:0}
+  .hq-pin:focus-visible{outline:none}
+  .hq-pin:focus-visible .hq-pin-chip{outline:2px solid #111827;outline-offset:2px}
+
+  .hq-zoom{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:2px;
+    background:rgba(255,255,255,.95);border:1px solid #E1E5EC;border-radius:12px;padding:2px;
+    box-shadow:0 6px 16px -8px rgba(17,24,39,.4);z-index:6}
+  .hq-zbtn{width:34px;height:34px;border:0;border-radius:9px;background:transparent;color:#111827;
+    font-family:inherit;font-size:17px;font-weight:800;line-height:1;cursor:pointer}
+  .hq-zbtn:active{background:#F1F3F6}
+  .hq-zbtn:focus-visible{outline:2px solid #111827;outline-offset:1px}
+  .hq-zpct{min-width:46px;text-align:center;font-size:13px;font-weight:800;color:#111827;font-variant-numeric:tabular-nums}
+  .hq-cap{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;margin:9px 2px 0;
+    font-size:11.5px;color:#6B7280;line-height:1.45;flex-wrap:wrap}
+  .hq-cap span:last-child{color:#1E6A55;font-weight:700}
+
+  .hq-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:16px 4px 9px;flex-wrap:wrap}
+  .hq-sec-head h2{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.025em;color:#111827;
+    display:flex;align-items:center;gap:8px}
+  .hq-sec-head h2::before{content:"";width:4px;height:15px;border-radius:3px;background:#2E7461}
+  .hq-sec-head span{font-size:11.5px;font-weight:650;color:#6B7280}
+  .hq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .hq-dept{display:flex;flex-direction:column;text-align:left;width:100%;background:#fff;border:1px solid #ECEEF2;
+    border-radius:16px;padding:12px 12px 11px;cursor:pointer;font-family:inherit;color:#111827;
+    box-shadow:0 1px 2px rgba(17,24,39,.04),0 10px 24px -24px rgba(17,24,39,.4);
+    transition:border-color .16s,transform .12s,box-shadow .16s}
+  .hq-dept:active{transform:scale(.985)}
+  .hq-dept.on{border-color:#111827;box-shadow:0 1px 2px rgba(17,24,39,.05),0 16px 30px -22px rgba(17,24,39,.55)}
+  .hq-dept:focus-visible{outline:2px solid #111827;outline-offset:2px}
+  .hq-dept-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:7px}
+  .hq-dept-floor{font-size:10.5px;font-weight:750;color:#6B7280;background:#F3F4F7;border-radius:999px;
+    padding:2px 7px;white-space:nowrap}
+  .hq-dot2{width:7px;height:7px;border-radius:50%;background:#5DB694;flex:0 0 auto}
+  .hq-dept-name{display:block;font-size:14px;font-weight:800;letter-spacing:-.02em;line-height:1.3;color:#111827}
+  .hq-dept p{margin:4px 0 9px;font-size:11.5px;line-height:1.5;color:#6B7280;word-break:keep-all}
+  .hq-dept-meta{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:6px;
+    font-size:11px;font-weight:750;color:#1E6A55;white-space:nowrap}
+
+  .hq-routine{margin-top:13px}
+  .hq-rlist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .hq-ritem{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#F7F8FA;
+    border:1px solid #EEF0F3;border-radius:12px;padding:9px 11px;font-size:12.5px;line-height:1.45;color:#1F2937}
+  .hq-rname{min-width:0;word-break:keep-all}
+  .hq-rbadge{flex:0 0 auto;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;
+    background:#E9F6F0;color:#1E6A55;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .hq-rbadge.paused{background:#FFF4E0;color:#A36100}
+  .hq-note{margin:10px 2px 0;font-size:10.5px;line-height:1.55;color:#8A94A3;word-break:keep-all}
+  .hq-cta-row{margin-top:12px}
+  .hq-ask{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:46px;padding:0 14px;
+    border:0;border-radius:14px;background:linear-gradient(160deg,#3C8A72,#245E4C);color:#fff;
+    font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.02em;cursor:pointer;
+    box-shadow:0 12px 24px -16px rgba(20,60,48,.9)}
+  .hq-ask:hover{filter:brightness(1.04)}
+  .hq-ask:active{transform:scale(.99)}
+  .hq-ask:focus-visible{outline:2px solid #111827;outline-offset:2px}
+
+  /* 부서 상세 시트 */
+  .hq-sheet-bg{position:fixed;inset:0;z-index:85;display:none;align-items:flex-end;justify-content:center;
+    background:rgba(12,18,16,.5)}
+  .hq-sheet-bg.on{display:flex}
+  .hq-sheet{width:100%;max-width:540px;max-height:86vh;max-height:86dvh;overflow-y:auto;background:#fff;
+    border-radius:24px 24px 0 0;padding:12px 18px calc(20px + env(safe-area-inset-bottom));
+    box-shadow:0 -18px 50px -20px rgba(0,0,0,.5);animation:hqUp .24s ease}
+  @media (min-width:720px){
+    .hq-sheet-bg{align-items:center;padding:20px}
+    .hq-sheet{border-radius:24px;padding:18px 22px 20px}
+  }
+  @keyframes hqUp{from{transform:translateY(26px);opacity:.75}to{transform:translateY(0);opacity:1}}
+  .hq-handle{width:38px;height:4px;border-radius:999px;background:#E1E5EC;margin:0 auto 12px}
+  .hq-sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .hq-sheet-floor{display:inline-block;font-size:11px;font-weight:750;color:#1E6A55;background:#E9F6F0;
+    border-radius:999px;padding:2px 9px;margin-bottom:6px}
+  .hq-sheet-head h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-.03em;color:#111827}
+  .hq-sheet-sub{margin:4px 0 0;font-size:12.5px;line-height:1.5;color:#6B7280;word-break:keep-all}
+  .hq-close{width:36px;height:36px;flex:0 0 auto;border-radius:50%;border:1px solid #E1E5EC;background:#F7F8FA;
+    color:#374151;font-family:inherit;font-size:18px;line-height:1;cursor:pointer}
+  .hq-close:focus-visible{outline:2px solid #111827;outline-offset:2px}
+  .hq-sec{margin-top:15px}
+  .hq-sec-t{font-size:11.5px;font-weight:800;color:#6B7280;margin-bottom:7px;letter-spacing:-.01em}
+  .hq-chips{display:flex;flex-wrap:wrap;gap:5px}
+  .hq-chip{font-size:12px;font-weight:750;padding:5px 10px;border-radius:999px;background:#F1F5F8;color:#1F2937}
+  .hq-tasks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .hq-tasks li{font-size:12.5px;line-height:1.5;padding:9px 11px;border-radius:12px;background:#F7F8FA;
+    color:#1F2937;word-break:keep-all}
+  .hq-tabbtns{display:flex;flex-wrap:wrap;gap:6px}
+  .hq-tabbtn{display:inline-flex;align-items:center;gap:5px;border:1px solid #D3E5DC;background:#F4FBF7;
+    color:#1E6A55;border-radius:12px;padding:9px 12px;font-family:inherit;font-size:12.5px;font-weight:800;
+    letter-spacing:-.02em;cursor:pointer;text-align:left}
+  .hq-tabbtn:hover{background:#E9F6F0}
+  .hq-tabbtn:active{transform:scale(.98)}
+  .hq-tabbtn:focus-visible{outline:2px solid #111827;outline-offset:2px}
+  .hq-tabbtn i{font-style:normal;font-size:11px;color:#5D7068}
+  .hq-sh-ask{margin-top:16px}
+  .hq-sh-note{margin:8px 2px 0;font-size:11px;line-height:1.55;color:#8A94A3;word-break:keep-all}
+  body.hq-lock{overflow:hidden}
+
+  @media (min-width:720px){
+    .hq-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  }
+  @media (max-width:600px){
+    /* 탭 7개 — 390px 에서도 넘침 없이 2줄(4 + 3) 알약 배치 */
+    .tabs{width:100%;max-width:100%;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+      gap:4px;padding:5px;border-radius:22px;overflow:visible}
+    .tab{grid-column:span 3;min-width:0;padding:9px 2px;font-size:11.5px;overflow:hidden;text-overflow:ellipsis}
+    .tab:nth-child(5),.tab:nth-child(6),.tab:nth-child(7){grid-column:span 4}
+    .hq-kpis b{font-size:18px}
+    .hq-grid{gap:7px}
+    .hq-dept{padding:11px 10px 10px}
+    .hq-dept-name{font-size:13px}
+    .hq-dept p{font-size:11px}
+    .hq-ritem{font-size:12px;padding:8px 9px;gap:7px}
+    .hq-floor{padding:6px 10px;font-size:12px}
+    .hq-lbl{padding:6px 10px;font-size:11.5px}
+    .hq-cap{font-size:11px}
+  }
+
+
   /* 📰 뉴스룸 */
   .wx{background:linear-gradient(100deg,#EEF8F3,#FFFFFF 78%);border:1px solid #CFE9DE;
     border-radius:16px;padding:14px 15px}
@@ -1067,17 +1224,112 @@
   </section>
 
   <nav class="tabs" role="tablist" aria-label="비서실 기록">
-    <button class="tab" role="tab" id="tab-schedule" aria-controls="panel-schedule" aria-selected="true" data-target="schedule">일정·알림</button>
-    <button class="tab" role="tab" id="tab-memo" aria-controls="panel-memo" aria-selected="false" data-target="memo">메모</button>
+    <button class="tab" role="tab" id="tab-hq" aria-controls="panel-hq" aria-selected="true" data-target="hq">🏢 사옥</button>
+    <button class="tab" role="tab" id="tab-schedule" aria-controls="panel-schedule" aria-selected="false" data-target="schedule">일정·알림</button>
     <button class="tab" role="tab" id="tab-diet" aria-controls="panel-diet" aria-selected="false" data-target="diet">식단</button>
     <button class="tab" role="tab" id="tab-news" aria-controls="panel-news" aria-selected="false" data-target="news">뉴스룸</button>
+    <button class="tab" role="tab" id="tab-memo" aria-controls="panel-memo" aria-selected="false" data-target="memo">메모</button>
     <button class="tab" role="tab" id="tab-more" aria-controls="panel-more" aria-selected="false" data-target="more">설문·콘텐츠</button>
     <button class="tab" role="tab" id="tab-gift" aria-controls="panel-gift" aria-selected="false" data-target="gift">🎁 기프티콘</button>
   </nav>
 
   <main>
+
+    <!-- ⓪ 🏢 토리 사옥 (통합 3D 단면도) -->
+    <section class="panel is-active" id="panel-hq" role="tabpanel" aria-labelledby="tab-hq" tabindex="0">
+      <div class="card hq-card">
+        <div class="card-head">
+          <h2>🏢 토리 사옥</h2>
+          <p>3층 단면도 · 방을 누르면 부서 업무와 바로 갈 탭을 보여줘요</p>
+        </div>
+        <div class="hq-kpis" aria-label="사옥 현황">
+          <div><b>6</b><span>부서</span></div>
+          <div><b>10</b><span>직원</span></div>
+          <div><b>7</b><span>활성 스케줄</span></div>
+          <div><b>156</b><span>설문 누적</span></div>
+        </div>
+        <div class="hq-toolbar">
+          <div class="hq-floors" role="tablist" aria-label="층 선택">
+            <button type="button" class="hq-floor on" role="tab" aria-selected="true" data-hqfloor="all">전체</button>
+            <button type="button" class="hq-floor" role="tab" aria-selected="false" data-hqfloor="rooftop">루프탑</button>
+            <button type="button" class="hq-floor" role="tab" aria-selected="false" data-hqfloor="2f">2층</button>
+            <button type="button" class="hq-floor" role="tab" aria-selected="false" data-hqfloor="1f">1층</button>
+          </div>
+          <button type="button" class="hq-lbl" id="hqLabelBtn" aria-pressed="false">라벨 숨김</button>
+        </div>
+        <div class="hq-stage" id="hqStage">
+          <div class="hq-canvas" id="hqCanvas">
+            <img class="hq-img" src="hq-all.webp" width="1200" height="1600" draggable="false"
+                 alt="토리 사옥 3층 단면도 — 루프탑 바·라운지, 2층 오피스·스튜디오, 1층 로비·웰니스 키친">
+            <button type="button" class="hq-pin on" data-dept="ops" data-floor="1f" data-side="right"
+                    style="left:40%;top:72.5%" aria-label="1층 비서·설문운영 부서 상세 보기">
+              <span class="hq-pin-dot"></span><span class="hq-pin-chip">비서·설문운영 <i class="hq-pin-n">3</i></span>
+            </button>
+            <button type="button" class="hq-pin" data-dept="health" data-floor="1f" data-side="left"
+                    style="left:80%;top:66%" aria-label="1층 건강·식단케어 부서 상세 보기">
+              <span class="hq-pin-dot"></span><span class="hq-pin-chip">건강·식단케어</span>
+            </button>
+            <button type="button" class="hq-pin" data-dept="news" data-floor="2f" data-side="right"
+                    style="left:27%;top:47.5%" aria-label="2층 뉴스·정책팀 부서 상세 보기">
+              <span class="hq-pin-dot"></span><span class="hq-pin-chip">뉴스·정책 <i class="hq-pin-n">2</i></span>
+            </button>
+            <button type="button" class="hq-pin" data-dept="media" data-floor="2f" data-side="left"
+                    style="left:74%;top:54%" aria-label="2층 콘텐츠·미디어 부서 상세 보기">
+              <span class="hq-pin-dot"></span><span class="hq-pin-chip">콘텐츠·미디어 <i class="hq-pin-n">2</i></span>
+            </button>
+            <button type="button" class="hq-pin" data-dept="life" data-floor="rooftop" data-side="right"
+                    style="left:29%;top:28.5%" aria-label="루프탑 라이프·선물 부서 상세 보기">
+              <span class="hq-pin-dot"></span><span class="hq-pin-chip">라이프·선물</span>
+            </button>
+            <button type="button" class="hq-pin" data-dept="culture" data-floor="rooftop" data-side="left"
+                    style="left:76%;top:35%" aria-label="루프탑 야구·컬처 부서 상세 보기">
+              <span class="hq-pin-dot"></span><span class="hq-pin-chip">야구·컬처</span>
+            </button>
+          </div>
+          <div class="hq-zoom" aria-label="확대 축소">
+            <button type="button" class="hq-zbtn" id="hqZoomOut" aria-label="축소">−</button>
+            <span class="hq-zpct" id="hqZoomPct">100%</span>
+            <button type="button" class="hq-zbtn" id="hqZoomIn" aria-label="확대">+</button>
+          </div>
+        </div>
+        <div class="hq-cap">
+          <span id="hqCap">전체 보기 · 방 라벨을 눌러 부서 업무를 보세요</span>
+          <span>1층 로비에 토리 근무 중</span>
+        </div>
+      </div>
+
+      <div class="hq-sec-head">
+        <h2>부서 6곳</h2>
+        <span>10명 근무 · 상세를 누르면 연결된 비서실 탭으로 이동</span>
+      </div>
+      <div class="hq-grid" id="hqDeptGrid"></div>
+
+      <div class="card hq-routine">
+        <div class="card-head">
+          <h2>가동 중인 정기 스케줄</h2>
+          <p>활성 7 · 일시정지 2</p>
+        </div>
+        <ul class="hq-rlist">
+          <li class="hq-ritem"><span class="hq-rname">☀️ 아침 브리핑</span><span class="hq-rbadge">매일 08:00</span></li>
+          <li class="hq-ritem"><span class="hq-rname">📰 아침 맞춤 뉴스 브리핑 &amp; 비서실 뉴스룸</span><span class="hq-rbadge">매일 08:00</span></li>
+          <li class="hq-ritem"><span class="hq-rname">🎁 청년 정책 공고 정기 확인</span><span class="hq-rbadge">수 10:30</span></li>
+          <li class="hq-ritem"><span class="hq-rname">💄 알럭스(R.LUX) 뷰티 체험단 확인</span><span class="hq-rbadge">화·금 16:30</span></li>
+          <li class="hq-ritem"><span class="hq-rname">🎉 설문·이벤트 당첨 발표 일일 확인</span><span class="hq-rbadge">매일 18:30</span></li>
+          <li class="hq-ritem"><span class="hq-rname">🏥 아빠 건강보험 피부양자 서류 알림</span><span class="hq-rbadge">2027-01-04 09:30</span></li>
+          <li class="hq-ritem"><span class="hq-rname">🤖 청년 AI 성장권 본접수 알림</span><span class="hq-rbadge">2027-01-17·18</span></li>
+          <li class="hq-ritem"><span class="hq-rname">🛍️ 무신사 체험단 자동 신청</span><span class="hq-rbadge paused">일시정지</span></li>
+          <li class="hq-ritem"><span class="hq-rname">🧸 베베픽 라이브 오픈 알림</span><span class="hq-rbadge paused">일시정지</span></li>
+        </ul>
+        <p class="hq-note">스케줄은 12/27 예약 목록 기준이에요. 설문 누적 156건은 12/24 기준이고, 설문 탭 요약(131건)은 12/18 기준이라 아직 차이가 있어요.</p>
+        <div class="hq-cta-row">
+          <button type="button" class="hq-ask" id="hqAskAll">💬 토리에게 사옥 업무 요청하기</button>
+        </div>
+      </div>
+    </section>
+
+
     <!-- ① 일정 -->
-    <section class="panel is-active" id="panel-schedule" role="tabpanel" aria-labelledby="tab-schedule" tabindex="0">
+    <section class="panel" id="panel-schedule" role="tabpanel" aria-labelledby="tab-schedule" tabindex="0">
       <div class="sheet">
         <div class="sched-head"><h2>⏰ 일정·알림</h2><span class="sched-count" id="schedCount">남은 알림 0건</span></div>
         <ul class="timeline" id="schedList">
@@ -2055,7 +2307,7 @@
   <footer>
     <b>토리(🌱)가 정리한 비서실</b><br>
     개인정보(이름·연락처·이메일·생년월일·회원번호)는 이 페이지에 담지 않았어요.<br>
-    마지막 정리 2026.12.27 08:06
+    마지막 정리 2026.12.27 19:30
   </footer>
 </div>
 
@@ -2138,6 +2390,35 @@
       <button class="gift-view-done" id="giftViewDone" type="button" aria-pressed="false">사용 완료</button>
       <button class="gift-view-close" id="giftViewClose" type="button">닫기</button>
     </div>
+  </div>
+</div>
+
+<!-- 🏢 부서 상세 시트 -->
+<div class="hq-sheet-bg" id="hqSheetBg" role="dialog" aria-modal="true" aria-labelledby="hqShTitle">
+  <div class="hq-sheet" id="hqSheet">
+    <div class="hq-handle" aria-hidden="true"></div>
+    <div class="hq-sheet-head">
+      <div>
+        <span class="hq-sheet-floor" id="hqShFloor">1층 로비</span>
+        <h3 id="hqShTitle">부서명</h3>
+        <p class="hq-sheet-sub" id="hqShSub">근무 직원 3명</p>
+      </div>
+      <button type="button" class="hq-close" id="hqShClose" aria-label="닫기">×</button>
+    </div>
+    <div class="hq-sec">
+      <div class="hq-sec-t">근무 직원</div>
+      <div class="hq-chips" id="hqShMembers"></div>
+    </div>
+    <div class="hq-sec">
+      <div class="hq-sec-t">맡고 있는 핵심 업무</div>
+      <ul class="hq-tasks" id="hqShTasks"></ul>
+    </div>
+    <div class="hq-sec">
+      <div class="hq-sec-t">이 부서와 이어지는 비서실 탭</div>
+      <div class="hq-tabbtns" id="hqShTabs"></div>
+    </div>
+    <button type="button" class="hq-ask hq-sh-ask" id="hqShAsk">💬 피클 앱으로 요청하기</button>
+    <p class="hq-sh-note" id="hqShNote"></p>
   </div>
 </div>
 
@@ -3400,6 +3681,334 @@
 
     paint();
   })();
+
+
+  /* ── 🏢 토리 사옥 (3D 단면도 탭) ─────────────────────────── */
+  var HQ_DEPTS = [
+    {
+      id: 'ops', floor: '1f', floorLabel: '1층 로비', name: '비서·설문운영',
+      shortDesc: '일정·알림·공공기관 설문 156건과 업무 문서 검토 총괄',
+      members: ['토리 (총괄 메인비서)', '설문·응모 매니저', '일정·문서 매니저'],
+      tasks: [
+        '공공기관 설문·이벤트 누적 156건 관리 & 매일 18:30 당첨 발표 점검',
+        '중요 일정 알림(선착순 7분 전 직링크, 아빠 건강보험 서류 등) 챙기기',
+        '기안문·공문·카톡 문구 검토 및 사기·보안 위험 즉시 차단'
+      ],
+      tabs: [{key: 'more', label: '🧾 설문·콘텐츠 탭'}, {key: 'schedule', label: '⏰ 일정·알림 탭'}],
+      prompt: '토리 사옥 비서·설문운영팀에 업무 요청할게!'
+    },
+    {
+      id: 'health', floor: '1f', floorLabel: '1층 웰니스', name: '건강·식단케어',
+      shortDesc: 'EBM 처방 식단, 허용 식재료 판별 및 가족 건강 챙김',
+      members: ['영양·식단 담당'],
+      tasks: [
+        'EBM 맞춤 식이(S22RCW) 복용 및 허용·금기 식재료 즉시 확인',
+        '어머님 건강 경과·진료 준비 및 체크리스트 관리',
+        '아빠 건강보험 피부양자 등재(2027-01-04 09:30 알림) 대기'
+      ],
+      tabs: [{key: 'diet', label: '🥗 식단 탭'}],
+      prompt: '토리 사옥 건강·식단케어팀에 물어볼 게 있어!'
+    },
+    {
+      id: 'news', floor: '2f', floorLabel: '2층 오피스', name: '뉴스·정책팀',
+      shortDesc: '매일 08:00 4분야 맞춤 뉴스·사주와 청년 정책 공고 추적',
+      members: ['모닝 브리핑 애널리스트', '청년정책 리서처'],
+      tasks: [
+        '매일 08:00 골재·건축 / 주식·경제 / AI·개발 / 핵심 시사 브리핑 (야구 제외)',
+        '오늘의 기운·운세 브리핑과 토리 비서실 라이브 뉴스룸 자동 갱신',
+        '매주 수요일 10:30 청년 정책 점검 & 서울시 청년 AI 성장권 본접수 알림'
+      ],
+      tabs: [{key: 'news', label: '📰 뉴스룸 탭'}],
+      prompt: '토리 사옥 뉴스·정책팀에 확인 요청할게!'
+    },
+    {
+      id: 'media', floor: '2f', floorLabel: '2층 스튜디오', name: '콘텐츠·미디어',
+      shortDesc: '블로그·스레드·클립·쿠팡 리뷰 및 이미지·영상 제작',
+      members: ['에디터 (블로그·리뷰)', '영상·디자인 PD'],
+      tasks: [
+        'TORI STORY 블로그 문구 다듬기 & 럭키피키 스레드 자산 제작',
+        '쿠팡 리뷰 도움됨 버전 작성 (오늘 5건 완료, 프릴 주방세제 1건 남음)',
+        'OGQ 스티커·크리스마스 영상·인스타 스토리 시안 제작'
+      ],
+      tabs: [{key: 'more', label: '🖋️ 설문·콘텐츠 탭', anchor: '#panel-more .two-col'}, {key: 'memo', label: '📝 메모 탭'}],
+      prompt: '토리 사옥 콘텐츠·미디어팀이랑 다음 작업 이어서 할래!'
+    },
+    {
+      id: 'life', floor: 'rooftop', floorLabel: '루프탑 바', name: '라이프·선물',
+      shortDesc: '중고거래 검수, 선물 후보 정리, 일상의 소소한 검색',
+      members: ['라이프 큐레이터'],
+      tasks: [
+        '메이메이 시크릿 번개장터 판매 검수 & 끌어올리기 팁',
+        '친구 선물·렌즈(오렌즈 10종)·생활 꿀팁 비교 정리',
+        '집 식재료 보관법·사주·점성술 등 궁금한 것 바로 리서치'
+      ],
+      tabs: [{key: 'gift', label: '🎁 기프티콘 탭'}, {key: 'memo', label: '📝 메모 탭'}],
+      prompt: '토리 사옥 라이프·선물팀에 부탁할 게 있어!'
+    },
+    {
+      id: 'culture', floor: 'rooftop', floorLabel: '루프탑 라운지', name: '야구·컬처',
+      shortDesc: '삼성 라이온즈 굿즈 공모전·취향 이벤트·티켓팅 알림',
+      members: ['컬처·팬덤 담당'],
+      tasks: [
+        '삼성 라이온즈 #상상라이온즈 MD 공모전(12/31 마감) NFC 키링 시안 보관',
+        '구단·콘서트·행사 티켓팅은 대행 없이 7분 전 직링크 알림으로 대응',
+        '알럭스(R.LUX) 뷰티 체험단 화·금 16:30 정기 체크'
+      ],
+      tabs: [{key: 'schedule', label: '⚾ 일정·알림 탭 · 2027 일정표', anchor: '#lions2027'}],
+      prompt: '토리 사옥 야구·컬처팀에 확인할 게 있어!'
+    }
+  ];
+
+  var HQ_FLOORS = {
+    all: { z: 1, cx: 50, cy: 50, caption: '전체 보기 · 방 라벨을 눌러 부서 업무를 보세요' },
+    rooftop: { z: 1.75, cx: 50, cy: 33, caption: '루프탑 · 라이프·선물 바 & 야구·컬처 라운지' },
+    '2f': { z: 1.55, cx: 50, cy: 50, caption: '2층 · 뉴스·정책 오피스 & 콘텐츠·미디어 스튜디오' },
+    '1f': { z: 1.5, cx: 52, cy: 71, caption: '1층 · 비서·설문운영 로비(토리) & 건강·식단케어' }
+  };
+
+  var hqStage = document.getElementById('hqStage');
+  if(hqStage){
+    var hqCanvas = document.getElementById('hqCanvas');
+    var hqPct = document.getElementById('hqZoomPct');
+    var hqCap = document.getElementById('hqCap');
+    var hqLabelBtn = document.getElementById('hqLabelBtn');
+    var hqPins = Array.prototype.slice.call(hqStage.querySelectorAll('.hq-pin'));
+    var hqFloorBtns = Array.prototype.slice.call(document.querySelectorAll('.hq-floor'));
+    var hqGrid = document.getElementById('hqDeptGrid');
+    var hqSheetBg = document.getElementById('hqSheetBg');
+    var hqShClose = document.getElementById('hqShClose');
+    var hqShTabs = document.getElementById('hqShTabs');
+    var hqShAsk = document.getElementById('hqShAsk');
+
+    var hqFloor = 'all', hqZoom = 1, hqPanX = 0, hqPanY = 0, hqActive = 'ops';
+    var hqLabels = true, hqDragged = false, hqDrag = null, hqToastTimer = null, hqLastFocus = null;
+
+    /* 부서 카드 */
+    hqGrid.innerHTML = HQ_DEPTS.map(function(d){
+      return '<button type="button" class="hq-dept' + (d.id === hqActive ? ' on' : '') + '" data-dept="' + d.id + '">' +
+        '<span class="hq-dept-top"><span class="hq-dept-floor">' + d.floorLabel + '</span><span class="hq-dot2" aria-hidden="true"></span></span>' +
+        '<span class="hq-dept-name">' + d.name + '</span>' +
+        '<p>' + d.shortDesc + '</p>' +
+        '<span class="hq-dept-meta"><span>직원 ' + d.members.length + '명</span><span>상세 보기 →</span></span>' +
+      '</button>';
+    }).join('');
+    Array.prototype.forEach.call(hqGrid.querySelectorAll('.hq-dept'), function(card){
+      card.addEventListener('click', function(){ hqOpenDept(card.getAttribute('data-dept'), card); });
+    });
+
+    function hqApply(){
+      var f = HQ_FLOORS[hqFloor] || HQ_FLOORS.all;
+      var z = Math.round(f.z * hqZoom * 1000) / 1000;
+      var W = hqStage.clientWidth, H = hqStage.clientHeight;
+      if(!W || !H) return;
+      var maxX = Math.max(0, (z - 1) * W / 2), maxY = Math.max(0, (z - 1) * H / 2);
+      hqPanX = Math.max(-maxX, Math.min(maxX, hqPanX));
+      hqPanY = Math.max(-maxY, Math.min(maxY, hqPanY));
+      hqCanvas.style.width = (z * 100) + '%';
+      hqCanvas.style.transform = 'translate(calc(' + (-f.cx) + '% + ' + hqPanX.toFixed(1) + 'px), calc(' + (-f.cy) + '% + ' + hqPanY.toFixed(1) + 'px))';
+      hqStage.classList.toggle('is-zoomed', z > 1.02);
+      hqPct.textContent = Math.round(hqZoom * 100) + '%';
+      hqCap.textContent = f.caption;
+      hqPins.forEach(function(p){
+        var ok = (hqFloor === 'all' || p.getAttribute('data-floor') === hqFloor);
+        p.classList.toggle('dim', !ok);
+        p.classList.toggle('on', p.getAttribute('data-dept') === hqActive);
+      });
+      hqFloorBtns.forEach(function(b){
+        var on = b.getAttribute('data-hqfloor') === hqFloor;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      Array.prototype.forEach.call(hqGrid.querySelectorAll('.hq-dept'), function(c){
+        c.classList.toggle('on', c.getAttribute('data-dept') === hqActive);
+      });
+    }
+
+    function hqSetFloor(fl){
+      if(!HQ_FLOORS[fl]) return;
+      hqFloor = fl; hqZoom = 1; hqPanX = 0; hqPanY = 0;
+      hqApply();
+    }
+    hqFloorBtns.forEach(function(b){
+      b.addEventListener('click', function(){ hqSetFloor(b.getAttribute('data-hqfloor')); });
+    });
+
+    hqLabelBtn.addEventListener('click', function(){
+      hqLabels = !hqLabels;
+      hqStage.classList.toggle('hq-nolabel', !hqLabels);
+      hqLabelBtn.textContent = hqLabels ? '라벨 숨김' : '라벨 보기';
+      hqLabelBtn.setAttribute('aria-pressed', hqLabels ? 'false' : 'true');
+    });
+
+    document.getElementById('hqZoomIn').addEventListener('click', function(){
+      hqZoom = Math.min(1.6, Math.round((hqZoom + 0.15) * 100) / 100);
+      hqApply();
+    });
+    document.getElementById('hqZoomOut').addEventListener('click', function(){
+      hqZoom = Math.max(0.85, Math.round((hqZoom - 0.15) * 100) / 100);
+      hqApply();
+    });
+
+    /* 확대한 상태에서 끌어서 이동 (마우스·터치 공통) */
+    hqStage.addEventListener('pointerdown', function(e){
+      if(!hqStage.classList.contains('is-zoomed')) return;
+      if(e.target && e.target.closest && e.target.closest('.hq-zoom')) return;
+      hqDrag = { x: e.clientX, y: e.clientY, ox: hqPanX, oy: hqPanY, moved: false, id: e.pointerId };
+    });
+    window.addEventListener('pointermove', function(e){
+      if(!hqDrag || e.pointerId !== hqDrag.id) return;
+      var dx = e.clientX - hqDrag.x, dy = e.clientY - hqDrag.y;
+      if(!hqDrag.moved && Math.abs(dx) + Math.abs(dy) < 6) return;
+      if(!hqDrag.moved){
+        hqDrag.moved = true;
+        hqCanvas.classList.add('no-anim');
+        hqStage.classList.add('is-dragging');
+      }
+      hqPanX = hqDrag.ox + dx; hqPanY = hqDrag.oy + dy;
+      hqApply();
+    });
+    function hqEndDrag(e){
+      if(!hqDrag) return;
+      if(hqDrag.moved){
+        hqDragged = true;
+        setTimeout(function(){ hqDragged = false; }, 80);
+        hqCanvas.classList.remove('no-anim');
+        hqStage.classList.remove('is-dragging');
+      }
+      hqDrag = null;
+    }
+    window.addEventListener('pointerup', hqEndDrag);
+    window.addEventListener('pointercancel', hqEndDrag);
+
+    hqPins.forEach(function(p){
+      p.addEventListener('click', function(){
+        if(hqDragged) return;
+        hqOpenDept(p.getAttribute('data-dept'), p);
+      });
+    });
+
+    function hqFindDept(id){
+      for(var i = 0; i < HQ_DEPTS.length; i++) if(HQ_DEPTS[i].id === id) return HQ_DEPTS[i];
+      return null;
+    }
+
+    function hqOpenDept(id, opener){
+      var d = hqFindDept(id);
+      if(!d) return;
+      hqActive = id;
+      hqLastFocus = opener || document.activeElement;
+      hqApply();
+      document.getElementById('hqShFloor').textContent = d.floorLabel;
+      document.getElementById('hqShTitle').textContent = d.name;
+      document.getElementById('hqShSub').textContent = '근무 직원 ' + d.members.length + '명 · ' + d.shortDesc;
+      document.getElementById('hqShMembers').innerHTML = d.members.map(function(m){
+        return '<span class="hq-chip">' + m + '</span>';
+      }).join('');
+      document.getElementById('hqShTasks').innerHTML = d.tasks.map(function(t){
+        return '<li>' + t + '</li>';
+      }).join('');
+      hqShTabs.innerHTML = '';
+      d.tabs.forEach(function(t){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'hq-tabbtn';
+        b.innerHTML = t.label + ' <i>→</i>';
+        b.addEventListener('click', function(){ hqGoTab(t.key, t.anchor); });
+        hqShTabs.appendChild(b);
+      });
+      hqShAsk.setAttribute('data-prompt', d.prompt);
+      document.getElementById('hqShNote').textContent =
+        '피클 앱을 열면서 요청 문구 “' + d.prompt + '”를 클립보드에 복사해 둬요. 채팅창에 붙여넣기만 하면 돼요.';
+      hqSheetBg.classList.add('on');
+      document.body.classList.add('hq-lock');
+      setTimeout(function(){ hqShClose.focus(); }, 40);
+    }
+
+    function hqCloseSheet(){
+      if(!hqSheetBg.classList.contains('on')) return;
+      hqSheetBg.classList.remove('on');
+      document.body.classList.remove('hq-lock');
+      if(hqLastFocus && hqLastFocus.focus){ try{ hqLastFocus.focus(); }catch(e){} }
+    }
+    hqShClose.addEventListener('click', hqCloseSheet);
+    hqSheetBg.addEventListener('click', function(e){ if(e.target === hqSheetBg) hqCloseSheet(); });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' || e.key === 'Esc') hqCloseSheet();
+    });
+
+    function hqScrollToEl(el){
+      var y = el.getBoundingClientRect().top + window.pageYOffset - 10;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+    function hqGoTab(key, anchor){
+      hqCloseSheet();
+      select(key, false);
+      var el = anchor ? document.querySelector(anchor) : null;
+      if(el){
+        if(el.tagName === 'DETAILS') el.open = true;
+        setTimeout(function(){ hqScrollToEl(el); }, 90);
+      } else {
+        var tb = document.querySelector('.tabs');
+        if(tb) setTimeout(function(){ hqScrollToEl(tb); }, 90);
+      }
+    }
+
+    function hqToast(msg){
+      var t = document.getElementById('toast');
+      if(!t) return;
+      t.textContent = msg;
+      t.classList.add('is-on');
+      if(hqToastTimer) clearTimeout(hqToastTimer);
+      hqToastTimer = setTimeout(function(){ t.classList.remove('is-on'); }, 3000);
+    }
+    function hqFallbackCopy(text){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      }catch(e){ return false; }
+    }
+    function hqCopy(text){
+      return new Promise(function(resolve){
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(text).then(
+            function(){ resolve(true); },
+            function(){ resolve(hqFallbackCopy(text)); });
+        } else {
+          resolve(hqFallbackCopy(text));
+        }
+      });
+    }
+    function hqAsk(text, closeSheet){
+      hqCopy(text).then(function(ok){
+        hqToast(ok ? '요청 문구를 복사했어요 · 피클에서 붙여넣기만 하면 돼요'
+                   : '복사가 안 됐어요 · 피클 채팅에 직접 적어 주세요');
+        setTimeout(function(){
+          if(closeSheet) hqCloseSheet();
+          if(!pkOpen()) hqToast('브라우저가 새 탭을 막았어요 · 피클 앱에 붙여넣어 주세요');
+        }, ok ? 420 : 120);
+      });
+    }
+    hqShAsk.addEventListener('click', function(){
+      hqAsk(hqShAsk.getAttribute('data-prompt') || '토리야 도와줘', true);
+    });
+    document.getElementById('hqAskAll').addEventListener('click', function(){
+      hqAsk('토리 사옥에서 업무 요청할게!', false);
+    });
+
+    document.getElementById('tab-hq').addEventListener('click', function(){ setTimeout(hqApply, 0); });
+    window.addEventListener('resize', function(){ hqApply(); });
+    hqApply();
+  }
 
 
 
